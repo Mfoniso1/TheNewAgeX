@@ -1,4 +1,4 @@
-import { supabase } from '@/src/lib/supabase';
+import { supabase, isSupabaseConfigured } from '@/src/lib/supabase';
 
 export interface AcademyEnrollmentPayload {
   parent_name: string;
@@ -61,6 +61,7 @@ export interface AcademyInstructor {
 
 export const academyService = {
   async submitEnrollment(payload: AcademyEnrollmentPayload) {
+    if (!isSupabaseConfigured) return { success: false, error: 'Supabase not configured' };
     try {
       const { error } = await supabase.from('academy_enrollments').insert(payload);
       if (error) {
@@ -74,6 +75,7 @@ export const academyService = {
   },
 
   async submitWaitlist(payload: AcademyWaitlistPayload) {
+    if (!isSupabaseConfigured) return { success: false, error: 'Supabase not configured' };
     try {
       const { error } = await supabase.from('academy_waitlist').insert(payload);
       if (error) {
@@ -91,6 +93,9 @@ export const academyService = {
     projects: AcademyStudentProject[];
     instructors: AcademyInstructor[];
   }> {
+    if (!isSupabaseConfigured) {
+      return { testimonials: [], projects: [], instructors: [] };
+    }
     try {
       const [tRes, pRes, iRes] = await Promise.all([
         supabase
