@@ -1,94 +1,154 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { Menu, X } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'motion/react';
+import { Menu, X, ExternalLink, ArrowRight } from 'lucide-react';
 import { Logo } from './Logo';
+import { ACADEMY_CONFIG } from '@/src/config/academy';
 
 const navLinks = [
-  { name: 'Mission Control', path: '/' },
-  { name: 'Execution Board', path: '/execution-board' },
-  { name: 'Live Meet', path: '/live-meet' },
-  { name: 'Membership', path: '/membership' },
-  { name: 'Services', path: '/services' },
-  { name: 'Philosophy', path: '/about' },
+  { name: 'Programs', href: '#programs' },
+  { name: 'How It Works', href: '#how-it-works' },
+  { name: 'Pricing & Plans', href: '#pricing' },
+  { name: 'FAQ', href: '#faq' },
 ];
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setIsOpen(false);
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        const el = document.querySelector(href);
+        el?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+      return;
+    }
+    const el = document.querySelector(href);
+    el?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 border-b border-zinc-800 bg-brand-bg/80 backdrop-blur-md">
+    <header className="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          <Link to="/" className="flex items-center space-x-3 group">
-            <Logo className="w-10 h-10 text-brand-green group-hover:scale-110 transition-transform" />
-            <span className="font-display text-2xl text-white tracking-tighter">
-              THE NEW AGE <span className="text-brand-green">X</span>
-            </span>
+        <div className="flex items-center justify-between h-18 sm:h-20">
+          {/* Brand Logo */}
+          <Link to="/" className="flex items-center gap-3 group">
+            <Logo className="w-9 h-9 text-emerald-600 group-hover:scale-105 transition-transform shrink-0" />
+            <div className="flex flex-col">
+              <span className="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-none tracking-tight">
+                NAX <span className="text-emerald-600">Academy</span>
+              </span>
+              <span className="text-[11px] font-medium text-slate-500 mt-0.5">
+                The New Age X · {ACADEMY_CONFIG.parentCompany}
+              </span>
+            </div>
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-8">
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
             {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={cn(
-                  "font-mono text-xs uppercase tracking-widest transition-colors hover:text-brand-green",
-                  location.pathname === link.path ? "text-brand-green" : "text-zinc-500"
-                )}
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleSectionClick(e, link.href)}
+                className="text-sm font-medium text-slate-600 hover:text-emerald-700 transition-colors"
               >
                 {link.name}
-              </Link>
+              </a>
             ))}
-            <Link to="/register" className="btn-primary py-2 px-4 text-xs">
-              Join Now
-            </Link>
+          </nav>
+
+          {/* Desktop Actions */}
+          <div className="hidden lg:flex items-center gap-3">
+            <a
+              href={ACADEMY_CONFIG.studentPortalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-emerald-700 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-emerald-200 hover:bg-emerald-50/50 transition-all"
+            >
+              <span>Student Portal (YAB)</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+            </a>
+            <a
+              href="#pricing"
+              onClick={(e) => handleSectionClick(e, '#pricing')}
+              className="nax-btn-primary py-2.5 px-5 text-sm"
+            >
+              <span>Enroll Now</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-zinc-400 hover:text-white p-2"
+          <div className="lg:hidden flex items-center gap-2">
+            <a
+              href="#pricing"
+              onClick={(e) => handleSectionClick(e, '#pricing')}
+              className="inline-flex items-center bg-emerald-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-xs hover:bg-emerald-700 transition-colors"
             >
-              {isOpen ? <X /> : <Menu />}
+              Enroll Now
+            </a>
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle navigation menu"
+              className="text-slate-600 hover:text-slate-900 p-2 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Nav */}
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="md:hidden bg-brand-bg border-b border-zinc-800 px-4 pt-2 pb-6 space-y-4"
-        >
-          {navLinks.map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              onClick={() => setIsOpen(false)}
-              className={cn(
-                "block font-mono text-sm uppercase tracking-widest py-2",
-                location.pathname === link.path ? "text-brand-green" : "text-zinc-500"
-              )}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <Link
-            to="/register"
-            onClick={() => setIsOpen(false)}
-            className="btn-primary block text-center"
+      {/* Mobile Dropdown */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden overflow-hidden bg-white border-b border-slate-200 shadow-lg"
           >
-            Join Now
-          </Link>
-        </motion.div>
-      )}
-    </nav>
+            <div className="px-4 pt-3 pb-6 space-y-2">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => handleSectionClick(e, link.href)}
+                  className="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                >
+                  {link.name}
+                </a>
+              ))}
+              <div className="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+                <a
+                  href={ACADEMY_CONFIG.studentPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="nax-btn-secondary w-full text-sm py-2.5"
+                >
+                  <span>Student Portal (YAB)</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+                <a
+                  href="#pricing"
+                  onClick={(e) => handleSectionClick(e, '#pricing')}
+                  className="nax-btn-primary w-full text-sm py-2.5"
+                >
+                  <span>Enroll Now</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };

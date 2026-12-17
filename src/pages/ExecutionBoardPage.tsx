@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Copy, Check, Terminal, Zap, ExternalLink, MessageSquare, Twitter, Lock } from 'lucide-react';
+import { sheetDB } from '../services/sheetDB';
 
 interface Mission {
   id: string;
@@ -11,86 +11,22 @@ interface Mission {
   prompt: string;
 }
 
-const missions: Mission[] = [
-  {
-    id: '1',
-    category: 'Healthcare & Wellness',
-    name: 'PHC First-Response Triage',
-    description: 'A simple web page where a patient types in their symptoms, and the AI outputs a categorized summary (e.g., "Normal," "See a Doctor," or "Emergency") along with basic home-care advice.',
-    impact: 'Perfect for nurses at Primary Health Care (PHC) centers to pre-screen patients, saving time and prioritizing critical cases before they reach General Hospitals.',
-    prompt: 'Act as a senior medical triage specialist in a Nigerian context. Create a logic for a web app where a user inputs symptoms. Output a structured JSON response with: 1) Urgency Level (Normal, Urgent, Emergency), 2) Categorized Summary, 3) 3-5 Actionable Home-care tips using locally available remedies where safe, 4) A clear "Next Step" instruction (e.g., "Visit the nearest PHC").',
-  },
-  {
-    id: '2',
-    category: 'Media, Creative Arts & Design',
-    name: 'Nollywood Storyboard & Pitch Pro',
-    description: 'The user inputs a basic idea for a video, graphic, or PR campaign. The AI instantly generates a scene-by-scene storyboard, camera angle suggestions, or a professional email pitch to send to a client.',
-    impact: 'Helps Nigerian filmmakers and skit makers instantly turn a rough script idea into a professional storyboard to pitch to investors or brands.',
-    prompt: 'You are a world-class Creative Director familiar with the Nollywood and Nigerian advertising industry. Given a rough creative concept, generate: 1) A 5-scene storyboard with visual descriptions and camera angles, 2) A professional 200-word email pitch for a high-ticket client or brand sponsor, 3) A list of 3 unique visual metaphors that resonate with Nigerian culture.',
-  },
-  {
-    id: '3',
-    category: 'Engineering, Hardware & Energy',
-    name: 'Solar Load & Inverter Sizing Tool',
-    description: 'A dashboard where a user inputs the appliances they want to run (e.g., 2 fans, 1 TV, 5 bulbs). The AI calculates the exact inverter size and battery capacity they need to buy.',
-    impact: 'With the instability of the national grid, this helps engineers quickly calculate the exact inverter and battery capacity needed for Nigerian homes and offices.',
-    prompt: 'Act as a Nigerian Renewable Energy Engineer. Create a calculation engine for a web app. Input: List of appliances, their wattage, and daily usage hours. Output: 1) Total Daily Energy Demand (kWh), 2) Required Inverter Size (kVA) with a 20% safety margin for local power surges, 3) Battery Bank Capacity (Ah) for 24h autonomy, 4) Recommended Solar Array size.',
-  },
-  {
-    id: '4',
-    category: 'Software, AI & Automation',
-    name: 'Local Payment Integration Helper',
-    description: 'A personalized dashboard where the user types what they want an automation to do (e.g., "Connect Gmail to Google Sheets"), and the AI generates the exact N8N webhook setup or code snippet required.',
-    impact: 'Simplifies the process for Nigerian developers to generate code snippets for Paystack, Flutterwave, and automated business workflows.',
-    prompt: 'You are an Automation Architect. Design a tool that takes a natural language description of a workflow (e.g., "Send a WhatsApp notification when a Paystack payment is received") and outputs: 1) The step-by-step logic, 2) The exact JSON configuration for an N8N node or a Python/Node.js code snippet, 3) A list of required API permissions.',
-  },
-  {
-    id: '5',
-    category: 'Business, Operations & Finance',
-    name: 'Market Trader Inventory Predictor',
-    description: 'A clean form where the store manager logs the items sold that day. The AI analyzes the list and outputs a "Restock Warning," highlighting exactly what needs to be ordered from suppliers tomorrow.',
-    impact: 'Designed for SMEs and traders in markets like Alaba or Idumota to track stock and predict restock needs amidst fluctuating market prices.',
-    prompt: 'Act as a Supply Chain Consultant for Nigerian SMEs. Create a restock prediction logic. Input: Daily sales log and current stock levels. Output: 1) A "Restock Warning" list for items below threshold, 2) Predicted "Out-of-Stock" dates for all items, 3) Recommended order quantities based on a 3-day supplier lead time, considering local logistics delays.',
-  },
-  {
-    id: '6',
-    category: 'Education & EdTech',
-    name: 'WAEC/JAMB Lesson & Quiz Creator',
-    description: 'A teacher inputs a topic (e.g., "Algebra for JSS2") and the duration of the class. The AI generates a structured 45-minute lesson plan, plus a 5-question printable quiz with an answer key.',
-    impact: 'Saves Nigerian teachers hours of prep by generating lesson plans and quizzes aligned with WAEC, JAMB, and NECO standards.',
-    prompt: 'You are an Expert Pedagogy Specialist familiar with the Nigerian NERDC curriculum. Given a topic and class duration, generate: 1) A timed lesson plan (Introduction, Core Content, Activity, Conclusion), 2) 3 Clear Learning Objectives aligned with WAEC/JAMB standards, 3) A 5-question multiple-choice quiz, 4) An Answer Key with brief explanations.',
-  },
-  {
-    id: '7',
-    category: 'Agriculture & Culinary Arts',
-    name: 'Agro-Commodity Profit Calculator',
-    description: 'A caterer or farmer inputs the current market price of their raw materials. The AI calculates exactly how much they need to charge for the final product to maintain a 30% profit margin.',
-    impact: 'Prices of raw materials fluctuate daily in Nigeria due to logistics and fuel costs. This ensures business owners never sell at a loss.',
-    prompt: 'Act as a Business Accountant for Nigerian small-scale producers. Create a pricing engine. Input: Cost of raw materials (e.g., bags of rice, liters of oil), labor hours, and overheads. Output: 1) Total Cost of Production, 2) Break-even Price, 3) Recommended Selling Price for 30%, 40%, and 50% profit margins, 4) A warning if the margin is too thin due to recent inflation.',
-  },
-  {
-    id: '8',
-    category: 'Writing & Communications',
-    name: 'Corporate & Religious Speech Pro',
-    description: 'A writer or speaker inputs their core message and the type of audience. The AI generates a 3-act speech outline, including suggestions for where to insert a personal story or a joke.',
-    impact: 'A structured skeleton for public speakers, religious leaders, and corporate execs to craft powerful messages for the Nigerian audience.',
-    prompt: 'You are a Professional Speechwriter for the Nigerian context. Given a core message and audience type (e.g., Church congregation, Corporate board, Youth summit), generate: 1) A 3-Act Speech Structure (Hook, The Meat, The Call to Action), 2) 3 Specific "Story Beats" that resonate locally, 3) 2 Audience Engagement prompts, 4) A powerful closing statement.',
-  },
-  {
-    id: '9',
-    category: 'Applied Sciences (Biotechnology)',
-    name: 'Diagnostic Lab Protocol Summarizer',
-    description: 'A student pastes a messy, complex research paper or lab manual into the app. The AI outputs a simple, step-by-step experiment checklist and highlights all safety hazards.',
-    impact: 'Standardizes procedures for local diagnostic centers and university labs, making complex research actionable for Nigerian scientists.',
-    prompt: 'Act as a Laboratory Safety Officer in a Nigerian research setting. Given a complex scientific protocol, output: 1) A simplified 10-step experiment checklist, 2) A "Safety First" section highlighting chemical/biological hazards, 3) Required Personal Protective Equipment (PPE) available locally, 4) Proper disposal instructions for waste materials.',
-  },
-];
-
 export const ExecutionBoardPage = () => {
+  const [missions, setMissions] = useState<Mission[]>([]);
+  const [loading, setLoading] = useState(true);
   const [activeTier, setActiveTier] = useState<'tier1' | 'tier2'>('tier1');
   const [selectedMission, setSelectedMission] = useState<Mission | null>(null);
   const [copied, setCopied] = useState(false);
   const [notes, setNotes] = useState('');
+
+  React.useEffect(() => {
+    const fetchMissions = async () => {
+      const data = await sheetDB.getExecutionMissions();
+      setMissions(data);
+      setLoading(false);
+    };
+    fetchMissions();
+  }, []);
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
@@ -155,7 +91,11 @@ export const ExecutionBoardPage = () => {
               exit={{ opacity: 0, y: -20 }}
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             >
-              {missions.map((mission, index) => (
+              {loading ? (
+                <div className="col-span-1 md:col-span-2 lg:col-span-3 text-center py-24 text-zinc-500 font-mono">
+                  Loading missions...
+                </div>
+              ) : missions.map((mission, index) => (
                 <motion.div
                   key={mission.id}
                   initial={{ opacity: 0, y: 20 }}

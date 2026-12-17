@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { Lightbulb, ShieldCheck, Cpu, Code, Bug, BarChart3, ListChecks, ArrowRight, Zap, CheckCircle2 } from 'lucide-react';
+import { sheetDB } from '@/src/services/sheetDB';
 
-const services = [
+const servicesSeed = [
   {
     icon: Zap,
     title: 'AI Masterclass: Web + Backend + DB',
@@ -174,6 +175,16 @@ const services = [
 ];
 
 export const Services = () => {
+  const [services, setServices] = useState(servicesSeed);
+
+  useEffect(() => {
+    sheetDB.getServices().then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        setServices(data as any);
+      }
+    });
+  }, []);
+
   return (
     <div className="max-w-7xl mx-auto px-4 py-24">
       <div className="mb-20">
