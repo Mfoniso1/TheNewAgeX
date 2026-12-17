@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+nax.txt
+nax_info_sheet.txt
