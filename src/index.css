@@ -1,13 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Blended NAX Tech Academy Palette:
-     60% Warm Cream/White | 30% Royal Navy | 10% Cobalt Blue + Teal + Warm Amber + WhatsApp Green */
+  /* Blended NAX Tech Academy Palette */
   --color-nax-navy: #0B1F3A;
   --color-nax-indigo: #1E1B4B;
   --color-nax-ink: #0F172A;
@@ -22,6 +21,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -29,36 +29,44 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply text-nax-navy font-display tracking-tight;
+    @apply text-nax-navy font-display tracking-[-0.025em];
   }
 }
 
 @layer components {
+  /* Modern soft-elevation surface card (no harsh borders) */
   .nax-card {
-    @apply bg-white border border-slate-200/90 rounded-2xl shadow-sm transition-all duration-200;
+    @apply bg-white rounded-3xl shadow-[0_8px_30px_rgb(11,31,58,0.06)] ring-1 ring-slate-900/5 transition-all duration-300;
   }
 
   /* Primary Academy Action: Cobalt Blue */
   .nax-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold py-3 px-6 rounded-xl shadow-sm shadow-blue-600/20 transition-all hover:bg-blue-700 hover:shadow-md hover:shadow-blue-600/25 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 bg-blue-600 text-white font-semibold py-3.5 px-6 rounded-2xl shadow-[0_6px_20px_rgba(37,99,235,0.28)] transition-all duration-200 hover:bg-blue-700 hover:shadow-[0_10px_25px_rgba(37,99,235,0.34)] active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
   }
 
   /* Dedicated WhatsApp Action: Crisp WhatsApp Green */
   .nax-btn-whatsapp {
-    @apply inline-flex items-center justify-center gap-2 bg-emerald-600 text-white font-semibold py-3 px-6 rounded-xl shadow-sm shadow-emerald-600/20 transition-all hover:bg-emerald-700 active:scale-[0.98] cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 bg-emerald-600 text-white font-semibold py-3.5 px-6 rounded-2xl shadow-[0_6px_20px_rgba(22,163,74,0.25)] transition-all duration-200 hover:bg-emerald-700 active:scale-[0.97] cursor-pointer;
   }
 
   .nax-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 bg-white text-nax-navy border border-slate-300 font-semibold py-3 px-6 rounded-xl transition-all hover:border-blue-300 hover:bg-blue-50/50 active:scale-[0.98] cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 bg-white text-nax-navy ring-1 ring-slate-200/90 shadow-xs font-semibold py-3 px-6 rounded-2xl transition-all duration-200 hover:ring-blue-300 hover:bg-blue-50/50 active:scale-[0.97] cursor-pointer;
   }
 
   .nax-btn-dark {
-    @apply inline-flex items-center justify-center gap-2 bg-nax-navy text-white font-semibold py-3 px-6 rounded-xl transition-all hover:bg-slate-900 active:scale-[0.98] cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 bg-nax-navy text-white font-semibold py-3.5 px-6 rounded-2xl shadow-[0_6px_20px_rgba(11,31,58,0.22)] transition-all duration-200 hover:bg-slate-900 active:scale-[0.97] cursor-pointer;
   }
 
-  .subtle-dot-grid {
-    background-image: radial-gradient(circle at 1px 1px, rgba(11, 31, 58, 0.06) 1px, transparent 0);
-    background-size: 24px 24px;
+  .tabular-price {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 

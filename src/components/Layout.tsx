@@ -21,7 +21,7 @@ export const Layout = () => {
       />
 
       <Navbar />
-      <main className="flex-grow pt-18 sm:pt-20">
+      <main className="flex-grow pt-16 sm:pt-20">
         <Outlet />
       </main>
       <Footer />

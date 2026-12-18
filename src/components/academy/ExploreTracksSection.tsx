@@ -35,32 +35,35 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
   onOpenWaitlist,
 }) => {
   const tier = YAB_TIERS[selectedAge];
-  const upcomingTracks = PROGRAM_TRACKS.slice(1); // Animation Studio & Buildray
+  const upcomingTracks = PROGRAM_TRACKS.slice(1);
 
   return (
-    <section
-      id="programs"
-      className="py-14 sm:py-20 bg-nax-surface border-b border-slate-200/80"
-    >
+    <section id="programs" className="py-14 sm:py-20 bg-nax-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="max-w-2xl mb-8 sm:mb-10">
-          <p className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.4 }}
+          className="max-w-2xl mb-7 sm:mb-9"
+        >
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-teal-700 mb-2">
             Enrolling Now · Young App Builders (YAB)
           </p>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-nax-navy">
+          <h2 className="text-[1.75rem] sm:text-4xl font-extrabold text-nax-navy leading-[1.12]">
             Tap Your Child&apos;s Age to See What They Will Build
           </h2>
-          <p className="text-slate-600 mt-2.5 text-sm sm:text-base">
+          <p className="text-slate-600 mt-2.5 text-[15px] sm:text-base">
             Every student learns in an age-matched group so younger kids stay excited and teens are
             genuinely challenged.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Age-Group Segmented Tabs */}
+        {/* Spring-Animated Age-Group Segmented Tabs */}
         <div
           id="track-matcher"
-          className="grid grid-cols-3 gap-2 sm:gap-3 max-w-xl mb-6"
+          className="grid grid-cols-3 gap-1.5 max-w-xl mb-6 bg-white p-1.5 rounded-2xl shadow-[0_6px_24px_rgba(11,31,58,0.06)] ring-1 ring-slate-900/5"
           role="tablist"
           aria-label="Select child age group"
         >
@@ -73,15 +76,22 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectAge(tab.id)}
-                className={`rounded-2xl border-2 px-3 py-3 sm:py-3.5 text-center transition-all cursor-pointer ${
-                  active
-                    ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-600/20'
-                    : 'bg-white border-slate-200 text-slate-700 hover:border-blue-300'
+                className={`relative z-10 rounded-xl px-2 py-2.5 sm:py-3 text-center transition-colors cursor-pointer ${
+                  active ? 'text-white' : 'text-slate-700 hover:text-nax-navy'
                 }`}
               >
-                <span className="block text-sm sm:text-base font-extrabold">{tab.label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="ageTabPill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-blue-600 shadow-sm shadow-blue-600/25 -z-10"
+                  />
+                )}
+                <span className="block text-xs sm:text-base font-extrabold leading-tight">
+                  {tab.label}
+                </span>
                 <span
-                  className={`block text-[11px] sm:text-xs font-medium mt-0.5 ${
+                  className={`block text-[10px] sm:text-xs font-medium mt-0.5 ${
                     active ? 'text-blue-100' : 'text-slate-500'
                   }`}
                 >
@@ -92,26 +102,26 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
           })}
         </div>
 
-        {/* Active Young App Builders Tier Card */}
+        {/* Active Young App Builders Tier Card (Soft Elevation) */}
         <AnimatePresence mode="wait">
           <motion.div
             key={selectedAge}
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="rounded-3xl bg-white border border-slate-200 shadow-md shadow-slate-900/5 p-6 sm:p-8 lg:p-10"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="nax-card p-5 sm:p-8 lg:p-10"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
               {/* Left: Tier Summary & Projects */}
               <div className="lg:col-span-7 space-y-5">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-2xl bg-teal-50 ring-1 ring-teal-200/70 text-teal-700 flex items-center justify-center shrink-0">
                     <Code2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-teal-700">
-                      Coding &amp; App Building · Powered by Young App Builders
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                      Coding &amp; App Building · Young App Builders
                     </p>
                     <h3 className="text-xl sm:text-2xl font-extrabold text-nax-navy">
                       {tier.name} Track ({tier.ageLabel})
@@ -119,19 +129,19 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                   </div>
                 </div>
 
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p className="text-[15px] sm:text-base text-slate-600 leading-relaxed">
                   {tier.summary}
                 </p>
 
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-slate-400 mb-3">
                     Projects Your Child Will Create
                   </p>
                   <ul className="space-y-2.5">
                     {tier.projects.map((project) => (
                       <li
                         key={project}
-                        className="flex items-start gap-2.5 text-sm sm:text-base text-slate-800"
+                        className="flex items-start gap-2.5 text-[15px] sm:text-base text-slate-800"
                       >
                         <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-1" />
                         <span>{project}</span>
@@ -146,9 +156,9 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
               </div>
 
               {/* Right: What's Included + Direct CTA */}
-              <div className="lg:col-span-5 rounded-2xl bg-slate-50 border border-slate-200/80 p-5 sm:p-6 space-y-5">
+              <div className="lg:col-span-5 rounded-2xl bg-nax-surface ring-1 ring-slate-900/5 p-5 sm:p-6 space-y-5">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500 mb-3">
                     Included Every Month
                   </p>
                   <ul className="space-y-2.5 text-sm text-slate-700">
@@ -180,11 +190,12 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-slate-200 space-y-3">
+                <div className="pt-4 border-t border-slate-200/70 space-y-3">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-xs font-medium text-slate-500">Tuition</span>
-                    <span className="font-mono text-lg font-extrabold text-slate-950">
-                      ₦30,000<span className="text-xs font-sans font-normal text-slate-500">/mo</span>
+                    <span className="text-xs font-medium text-slate-500">Monthly Tuition</span>
+                    <span className="font-mono tabular-price text-lg font-extrabold text-nax-navy">
+                      ₦30,000
+                      <span className="text-xs font-sans font-normal text-slate-500">/mo</span>
                     </span>
                   </div>
                   <button
@@ -201,25 +212,27 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
           </motion.div>
         </AnimatePresence>
 
-        {/* Compact "Coming Next at NAX Academy" Strip */}
-        <div className="mt-8">
+        {/* Coming Next: Horizontal Snap Carousel on Mobile, 2-Column on Desktop */}
+        <div className="mt-9">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Coming Next at NAX Tech Academy (Priority Waitlist Open)
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500">
+              Coming Next at NAX Tech Academy
             </p>
+            <span className="md:hidden text-[11px] font-semibold text-blue-600">Swipe →</span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          <div className="flex md:grid md:grid-cols-2 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2">
             {upcomingTracks.map((track) => {
               const isAnimation = track.id === 'animation';
               const Icon = isAnimation ? Clapperboard : Cpu;
               return (
                 <div
                   key={track.id}
-                  className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="snap-center shrink-0 w-[85%] sm:w-[70%] md:w-auto nax-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="flex items-start gap-3.5">
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                      className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
                         isAnimation
                           ? 'bg-violet-100 text-violet-700'
                           : 'bg-amber-100 text-amber-700'
@@ -228,19 +241,21 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-base font-extrabold text-slate-950">
+                      <h4 className="text-base font-extrabold text-nax-navy">
                         {track.title}{' '}
                         <span className="text-xs font-semibold text-slate-400">
                           · {track.softwareName}
                         </span>
                       </h4>
-                      <p className="text-xs sm:text-sm text-slate-600 mt-0.5">{track.tagline}</p>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
+                        {track.tagline}
+                      </p>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => onOpenWaitlist(track.id, selectedAge)}
-                    className="nax-btn-secondary py-2 px-4 text-xs sm:text-sm shrink-0"
+                    className="nax-btn-secondary py-2.5 px-4 text-xs sm:text-sm shrink-0"
                   >
                     <Bell className="w-3.5 h-3.5" />
                     <span>Join Waitlist</span>

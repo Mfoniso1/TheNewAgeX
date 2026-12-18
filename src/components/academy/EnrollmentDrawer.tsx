@@ -186,26 +186,35 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex justify-end" role="dialog" aria-modal="true">
+        <div
+          className="fixed inset-0 z-[100] flex items-end md:items-stretch md:justify-end"
+          role="dialog"
+          aria-modal="true"
+        >
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-nax-navy/60 backdrop-blur-xs"
           />
 
-          {/* Drawer Panel */}
+          {/* Native Bottom Sheet on Mobile, Right Slide-Over Drawer on Desktop */}
           <motion.div
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 32, stiffness: 320 }}
-            className="relative w-full max-w-lg bg-white h-full shadow-2xl flex flex-col z-10"
+            initial={{ y: '100%', opacity: 0.9 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: '100%', opacity: 0.9 }}
+            transition={{ type: 'spring', damping: 32, stiffness: 340 }}
+            className="relative w-full md:max-w-lg bg-white max-h-[92vh] md:max-h-full md:h-full rounded-t-[28px] md:rounded-none shadow-2xl flex flex-col z-10 overflow-hidden"
           >
+            {/* Mobile Bottom-Sheet Drag Handle */}
+            <div className="md:hidden flex justify-center pt-3 pb-1 shrink-0">
+              <div className="w-11 h-1.5 rounded-full bg-slate-200" />
+            </div>
+
             {/* Header */}
-            <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between bg-white shrink-0">
+            <div className="px-6 py-4 md:py-5 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
                   Step 4 · Parent Enrollment
