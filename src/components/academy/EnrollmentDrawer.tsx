@@ -16,12 +16,13 @@ import {
 import {
   ACADEMY_CONFIG,
   AgeGroupId,
+  COHORTS_2027,
+  MonthlyCohort,
   PRICING_PLANS,
   PricingPlan,
   PromoCodeRule,
   calculatePlanPricing,
   formatNaira,
-  getNextCohortInfo,
 } from '@/src/config/academy';
 import { academyService } from '@/src/services/academyService';
 
@@ -35,6 +36,8 @@ interface EnrollmentDrawerProps {
   onClose: () => void;
   selectedPlan: PricingPlan;
   onSelectPlan: (plan: PricingPlan) => void;
+  selectedCohort: MonthlyCohort;
+  onSelectCohort: (cohort: MonthlyCohort) => void;
   appliedPromo: PromoCodeRule | null;
   defaultAgeGroup: AgeGroupId;
 }
@@ -50,10 +53,12 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
   onClose,
   selectedPlan,
   onSelectPlan,
+  selectedCohort,
+  onSelectCohort,
   appliedPromo,
   defaultAgeGroup,
 }) => {
-  const nextCohort = getNextCohortInfo();
+  const nextCohort = selectedCohort;
 
   const [parentName, setParentName] = useState('');
   const [parentWhatsapp, setParentWhatsapp] = useState('');
@@ -483,6 +488,27 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                         </div>
                       ))}
                     </div>
+                  </div>
+
+                  {/* Preferred Start Cohort Picker */}
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      Start Cohort (2027)
+                    </label>
+                    <select
+                      value={selectedCohort.id}
+                      onChange={(e) => {
+                        const found = COHORTS_2027.find((c) => c.id === e.target.value);
+                        if (found) onSelectCohort(found);
+                      }}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-nax-navy focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    >
+                      {COHORTS_2027.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.monthYear} — {c.openingWeekend}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
                   {/* Fixed Cohort & Schedule Note */}

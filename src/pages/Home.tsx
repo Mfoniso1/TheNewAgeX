@@ -1,19 +1,22 @@
 import React, { useState } from 'react';
 import {
   AgeGroupId,
+  MonthlyCohort,
   PRICING_PLANS,
   PricingPlan,
   PromoCodeRule,
   TrackId,
+  getActiveCohort,
 } from '@/src/config/academy';
 import { HeroSection } from '@/src/components/academy/HeroSection';
 import { ExploreTracksSection } from '@/src/components/academy/ExploreTracksSection';
 import { HowItWorksSection } from '@/src/components/academy/HowItWorksSection';
+import { CohortsCalendarSection } from '@/src/components/academy/CohortsCalendarSection';
 import { PricingSection } from '@/src/components/academy/PricingSection';
 import { SocialProofSection } from '@/src/components/academy/SocialProofSection';
 import { FaqSection } from '@/src/components/academy/FaqSection';
 import { EnrollmentDrawer } from '@/src/components/academy/EnrollmentDrawer';
-import { WaitlistModal } from '@/src/components/academy/WaitlistModal';
+import { WaitlistModal, WaitlistTarget } from '@/src/components/academy/WaitlistModal';
 import { FloatingWhatsAppButton } from '@/src/components/academy/FloatingWhatsAppButton';
 import { MobileStickyBar } from '@/src/components/academy/MobileStickyBar';
 
@@ -25,9 +28,12 @@ export const Home = () => {
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan>(PRICING_PLANS[0]);
   const [appliedPromo, setAppliedPromo] = useState<PromoCodeRule | null>(null);
 
+  // Selected 2027 Cohort state
+  const [selectedCohort, setSelectedCohort] = useState<MonthlyCohort>(() => getActiveCohort());
+
   // Enrollment Drawer & Waitlist Modal state
   const [isEnrollmentOpen, setIsEnrollmentOpen] = useState(false);
-  const [waitlistTrack, setWaitlistTrack] = useState<TrackId | null>(null);
+  const [waitlistTarget, setWaitlistTarget] = useState<WaitlistTarget | null>(null);
 
   const scrollToSection = (selector: string) => {
     const el = document.querySelector(selector);
@@ -39,9 +45,18 @@ export const Home = () => {
     scrollToSection('#pricing');
   };
 
-  const handleOpenWaitlist = (trackId: TrackId, age?: AgeGroupId) => {
+  const handleOpenTrackWaitlist = (trackId: TrackId, age?: AgeGroupId) => {
     if (age) setSelectedAge(age);
-    setWaitlistTrack(trackId);
+    setWaitlistTarget({ kind: 'track', trackId });
+  };
+
+  const handleEnrollCohort = (cohort: MonthlyCohort) => {
+    setSelectedCohort(cohort);
+    scrollToSection('#pricing');
+  };
+
+  const handleOpenCohortWaitlist = (cohort: MonthlyCohort) => {
+    setWaitlistTarget({ kind: 'cohort', cohort });
   };
 
   return (
@@ -54,13 +69,19 @@ export const Home = () => {
         selectedAge={selectedAge}
         onSelectAge={setSelectedAge}
         onChoosePlanForAge={handleChoosePlanForAge}
-        onOpenWaitlist={handleOpenWaitlist}
+        onOpenWaitlist={handleOpenTrackWaitlist}
       />
 
       {/* 3. Typical Week Rhythm (Fri / Sat / Mon-Thu) + Built for Nigerian Homes */}
       <HowItWorksSection />
 
-      {/* 4. Instant Mobile Auto-Carousel & Desktop Pricing Calculator */}
+      {/* 4. 2027 Monthly Cohort Calendar (Q1-Q4 + Per-Month Waitlist) */}
+      <CohortsCalendarSection
+        onEnrollCohort={handleEnrollCohort}
+        onJoinCohortWaitlist={handleOpenCohortWaitlist}
+      />
+
+      {/* 5. Instant Mobile Auto-Carousel & Desktop Pricing Calculator */}
       <PricingSection
         selectedPlan={selectedPlan}
         onSelectPlan={setSelectedPlan}
@@ -70,10 +91,10 @@ export const Home = () => {
         isEnrollmentOpen={isEnrollmentOpen}
       />
 
-      {/* 5. CMS-Driven Social Proof (Projects, Testimonials, Instructors) */}
+      {/* 6. CMS-Driven Social Proof (Projects, Testimonials, Instructors) */}
       <SocialProofSection />
 
-      {/* 6. Parent Trust & FAQ */}
+      {/* 7. Parent Trust & FAQ */}
       <FaqSection />
 
       {/* Desktop Floating WhatsApp Button */}
@@ -86,22 +107,24 @@ export const Home = () => {
         onEnroll={() => setIsEnrollmentOpen(true)}
       />
 
-      {/* Parent Enrollment Drawer */}
+      {/* Parent Enrollment Drawer / Mobile Bottom Sheet */}
       <EnrollmentDrawer
         isOpen={isEnrollmentOpen}
         onClose={() => setIsEnrollmentOpen(false)}
         selectedPlan={selectedPlan}
         onSelectPlan={setSelectedPlan}
+        selectedCohort={selectedCohort}
+        onSelectCohort={setSelectedCohort}
         appliedPromo={appliedPromo}
         defaultAgeGroup={selectedAge}
       />
 
-      {/* Coming-Soon Track Waitlist Modal */}
+      {/* Track & Monthly Cohort Waitlist Modal */}
       <WaitlistModal
-        isOpen={waitlistTrack !== null}
-        trackId={waitlistTrack || 'animation'}
+        isOpen={waitlistTarget !== null}
+        target={waitlistTarget}
         defaultAgeGroup={selectedAge}
-        onClose={() => setWaitlistTrack(null)}
+        onClose={() => setWaitlistTarget(null)}
       />
     </div>
   );

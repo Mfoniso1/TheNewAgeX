@@ -8,6 +8,7 @@ import { ACADEMY_CONFIG } from '@/src/config/academy';
 const navLinks = [
   { name: 'Programs', href: '#programs' },
   { name: 'How It Works', href: '#how-it-works' },
+  { name: '2027 Cohorts', href: '#cohorts' },
   { name: 'Pricing & Plans', href: '#pricing' },
   { name: 'FAQ', href: '#faq' },
 ];

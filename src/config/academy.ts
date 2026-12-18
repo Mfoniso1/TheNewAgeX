@@ -90,50 +90,187 @@ export interface CohortInfo {
   shortLabel: string;
 }
 
+export type QuarterId = 'Q1' | 'Q2' | 'Q3' | 'Q4';
+
+export interface MonthlyCohort {
+  id: string; // e.g. 'cohort-2027-01'
+  monthIndex: number; // 0..11
+  monthName: string;
+  monthYear: string;
+  quarter: QuarterId;
+  startIso: string; // YYYY-MM-DD
+  openingWeekend: string;
+  startDateLabel: string;
+  shortLabel: string;
+  schoolContext: string;
+  highlightNote?: string;
+}
+
+export const COHORTS_2027: MonthlyCohort[] = [
+  {
+    id: 'cohort-2027-01',
+    monthIndex: 0,
+    monthName: 'January',
+    monthYear: 'January 2027',
+    quarter: 'Q1',
+    startIso: '2027-01-08',
+    openingWeekend: 'Fri, Jan 8 & Sat, Jan 9',
+    startDateLabel: 'Friday, January 8, 2027',
+    shortLabel: 'January 2027 Cohort · Starts Fri, Jan 8',
+    schoolContext: '2nd Term Kickoff',
+    highlightNote: 'New Year shift',
+  },
+  {
+    id: 'cohort-2027-02',
+    monthIndex: 1,
+    monthName: 'February',
+    monthYear: 'February 2027',
+    quarter: 'Q1',
+    startIso: '2027-02-05',
+    openingWeekend: 'Fri, Feb 5 & Sat, Feb 6',
+    startDateLabel: 'Friday, February 5, 2027',
+    shortLabel: 'February 2027 Cohort · Starts Fri, Feb 5',
+    schoolContext: 'Mid-Term Intake',
+  },
+  {
+    id: 'cohort-2027-03',
+    monthIndex: 2,
+    monthName: 'March',
+    monthYear: 'March 2027',
+    quarter: 'Q1',
+    startIso: '2027-03-05',
+    openingWeekend: 'Fri, Mar 5 & Sat, Mar 6',
+    startDateLabel: 'Friday, March 5, 2027',
+    shortLabel: 'March 2027 Cohort · Starts Fri, Mar 5',
+    schoolContext: 'Pre-Easter Intake',
+  },
+  {
+    id: 'cohort-2027-04',
+    monthIndex: 3,
+    monthName: 'April',
+    monthYear: 'April 2027',
+    quarter: 'Q2',
+    startIso: '2027-04-02',
+    openingWeekend: 'Fri, Apr 2 & Sat, Apr 3',
+    startDateLabel: 'Friday, April 2, 2027',
+    shortLabel: 'April 2027 Cohort · Starts Fri, Apr 2',
+    schoolContext: 'Easter Holiday Intake',
+  },
+  {
+    id: 'cohort-2027-05',
+    monthIndex: 4,
+    monthName: 'May',
+    monthYear: 'May 2027',
+    quarter: 'Q2',
+    startIso: '2027-05-07',
+    openingWeekend: 'Fri, May 7 & Sat, May 8',
+    startDateLabel: 'Friday, May 7, 2027',
+    shortLabel: 'May 2027 Cohort · Starts Fri, May 7',
+    schoolContext: '3rd Term Kickoff',
+  },
+  {
+    id: 'cohort-2027-06',
+    monthIndex: 5,
+    monthName: 'June',
+    monthYear: 'June 2027',
+    quarter: 'Q2',
+    startIso: '2027-06-04',
+    openingWeekend: 'Fri, Jun 4 & Sat, Jun 5',
+    startDateLabel: 'Friday, June 4, 2027',
+    shortLabel: 'June 2027 Cohort · Starts Fri, Jun 4',
+    schoolContext: '3rd Term Mid-Intake',
+  },
+  {
+    id: 'cohort-2027-07',
+    monthIndex: 6,
+    monthName: 'July',
+    monthYear: 'July 2027',
+    quarter: 'Q3',
+    startIso: '2027-07-02',
+    openingWeekend: 'Fri, Jul 2 & Sat, Jul 3',
+    startDateLabel: 'Friday, July 2, 2027',
+    shortLabel: 'July 2027 Cohort · Starts Fri, Jul 2',
+    schoolContext: 'Pre-Summer Intake',
+  },
+  {
+    id: 'cohort-2027-08',
+    monthIndex: 7,
+    monthName: 'August',
+    monthYear: 'August 2027',
+    quarter: 'Q3',
+    startIso: '2027-08-06',
+    openingWeekend: 'Fri, Aug 6 & Sat, Aug 7',
+    startDateLabel: 'Friday, August 6, 2027',
+    shortLabel: 'August 2027 Cohort · Starts Fri, Aug 6',
+    schoolContext: 'Summer Holiday Cohort',
+    highlightNote: 'High Demand',
+  },
+  {
+    id: 'cohort-2027-09',
+    monthIndex: 8,
+    monthName: 'September',
+    monthYear: 'September 2027',
+    quarter: 'Q3',
+    startIso: '2027-09-03',
+    openingWeekend: 'Fri, Sep 3 & Sat, Sep 4',
+    startDateLabel: 'Friday, September 3, 2027',
+    shortLabel: 'September 2027 Cohort · Starts Fri, Sep 3',
+    schoolContext: 'New Academic Year (1st Term)',
+  },
+  {
+    id: 'cohort-2027-10',
+    monthIndex: 9,
+    monthName: 'October',
+    monthYear: 'October 2027',
+    quarter: 'Q4',
+    startIso: '2027-10-02',
+    openingWeekend: 'Sat, Oct 2 (Independence Day shift)',
+    startDateLabel: 'Saturday, October 2, 2027',
+    shortLabel: 'October 2027 Cohort · Starts Sat, Oct 2',
+    schoolContext: '1st Term Mid-Intake',
+    highlightNote: 'Starts Sat Oct 2',
+  },
+  {
+    id: 'cohort-2027-11',
+    monthIndex: 10,
+    monthName: 'November',
+    monthYear: 'November 2027',
+    quarter: 'Q4',
+    startIso: '2027-11-05',
+    openingWeekend: 'Fri, Nov 5 & Sat, Nov 6',
+    startDateLabel: 'Friday, November 5, 2027',
+    shortLabel: 'November 2027 Cohort · Starts Fri, Nov 5',
+    schoolContext: 'Year-End Builder Cohort',
+  },
+  {
+    id: 'cohort-2027-12',
+    monthIndex: 11,
+    monthName: 'December',
+    monthYear: 'December 2027',
+    quarter: 'Q4',
+    startIso: '2027-12-03',
+    openingWeekend: 'Fri, Dec 3 & Sat, Dec 4',
+    startDateLabel: 'Friday, December 3, 2027',
+    shortLabel: 'December 2027 Cohort · Starts Fri, Dec 3',
+    schoolContext: 'Christmas Holiday Cohort',
+  },
+];
+
+export function getActiveCohort(referenceDate: Date = new Date()): MonthlyCohort {
+  const todayIso = referenceDate.toISOString().slice(0, 10);
+  const upcoming = COHORTS_2027.find((c) => c.startIso >= todayIso);
+  return upcoming || COHORTS_2027[0];
+}
+
 /**
- * Returns the upcoming monthly cohort starting on the First Friday of each month.
- * Note: January 2027 starts on Friday, Jan 8, 2027 (skipping Jan 1 New Year's Day),
- * and February 2027+ starts on the first Friday of each month.
+ * Returns the upcoming monthly cohort info from the verified 2027 schedule.
  */
 export function getNextCohortInfo(referenceDate: Date = new Date()): CohortInfo {
-  const minStart = new Date(2027, 0, 8); // Jan 8, 2027
-  const now = referenceDate < new Date(2027, 0, 1) ? new Date(2026, 11, 17) : referenceDate;
-
-  const getCohortDateForMonth = (year: number, monthIndex: number): Date => {
-    if (year === 2027 && monthIndex === 0) {
-      return new Date(2027, 0, 8); // Friday, Jan 8, 2027
-    }
-    const firstOfMonth = new Date(year, monthIndex, 1);
-    const dayOfWeek = firstOfMonth.getDay(); // 0=Sun ... 5=Fri
-    const offsetToFriday = (5 - dayOfWeek + 7) % 7;
-    return new Date(year, monthIndex, 1 + offsetToFriday);
-  };
-
-  let year = now.getFullYear();
-  let month = now.getMonth();
-
-  if (now < minStart) {
-    year = 2027;
-    month = 0;
-  }
-
-  let cohortDate = getCohortDateForMonth(year, month);
-  if (cohortDate <= now) {
-    month += 1;
-    if (month > 11) {
-      month = 0;
-      year += 1;
-    }
-    cohortDate = getCohortDateForMonth(year, month);
-  }
-
-  const monthName = cohortDate.toLocaleString('en-US', { month: 'long' });
-  const dayNum = cohortDate.getDate();
-
+  const active = getActiveCohort(referenceDate);
   return {
-    monthYear: `${monthName} ${year}`,
-    startDateLabel: `Friday, ${monthName} ${dayNum}, ${year}`,
-    shortLabel: `${monthName} ${year} Cohort · Starts Fri, ${monthName.slice(0, 3)} ${dayNum}`,
+    monthYear: active.monthYear,
+    startDateLabel: active.startDateLabel,
+    shortLabel: active.shortLabel,
   };
 }
 
