@@ -15,7 +15,7 @@ export const AdminLayout: React.FC = () => {
   };
 
   const navItems = [
-    { name: 'NAX Academy CMS', path: '/admin/academy', icon: LayoutDashboard },
+    { name: 'NAX Tech Academy CMS', path: '/admin/academy', icon: LayoutDashboard },
   ];
 
   return (

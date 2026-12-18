@@ -41,7 +41,7 @@ export const SocialProofSection: React.FC = () => {
         {projects.length > 0 && (
           <div>
             <div className="max-w-2xl mb-8">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full mb-3">
                 <Sparkles className="w-3.5 h-3.5" />
                 Student Showcase
               </span>
@@ -102,7 +102,7 @@ export const SocialProofSection: React.FC = () => {
         {testimonials.length > 0 && (
           <div>
             <div className="max-w-2xl mb-8">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full mb-3">
                 <Quote className="w-3.5 h-3.5" />
                 What Parents Say
               </span>
@@ -134,7 +134,7 @@ export const SocialProofSection: React.FC = () => {
         {instructors.length > 0 && (
           <div>
             <div className="max-w-2xl mb-8">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-3">
                 <UserCheck className="w-3.5 h-3.5" />
                 Meet the Team
               </span>

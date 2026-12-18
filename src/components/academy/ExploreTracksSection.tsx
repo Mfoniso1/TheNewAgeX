@@ -45,10 +45,10 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="max-w-2xl mb-8 sm:mb-10">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">
             Enrolling Now · Young App Builders (YAB)
           </p>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-950">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-nax-navy">
             Tap Your Child&apos;s Age to See What They Will Build
           </h2>
           <p className="text-slate-600 mt-2.5 text-sm sm:text-base">
@@ -75,14 +75,14 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                 onClick={() => onSelectAge(tab.id)}
                 className={`rounded-2xl border-2 px-3 py-3 sm:py-3.5 text-center transition-all cursor-pointer ${
                   active
-                    ? 'bg-emerald-600 border-emerald-600 text-white shadow-md shadow-emerald-600/20'
-                    : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-300'
+                    ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-600/20'
+                    : 'bg-white border-slate-200 text-slate-700 hover:border-blue-300'
                 }`}
               >
                 <span className="block text-sm sm:text-base font-extrabold">{tab.label}</span>
                 <span
                   className={`block text-[11px] sm:text-xs font-medium mt-0.5 ${
-                    active ? 'text-emerald-100' : 'text-slate-500'
+                    active ? 'text-blue-100' : 'text-slate-500'
                   }`}
                 >
                   {tab.tierName}
@@ -106,14 +106,14 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
               {/* Left: Tier Summary & Projects */}
               <div className="lg:col-span-7 space-y-5">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
                     <Code2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-emerald-700">
+                    <p className="text-xs font-semibold text-teal-700">
                       Coding &amp; App Building · Powered by Young App Builders
                     </p>
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-slate-950">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-nax-navy">
                       {tier.name} Track ({tier.ageLabel})
                     </h3>
                   </div>
@@ -133,14 +133,14 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                         key={project}
                         className="flex items-start gap-2.5 text-sm sm:text-base text-slate-800"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
+                        <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-1" />
                         <span>{project}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <p className="text-sm text-slate-500 border-l-2 border-emerald-500 pl-3.5">
+                <p className="text-sm text-slate-500 border-l-2 border-amber-400 pl-3.5">
                   {tier.outcome}
                 </p>
               </div>
@@ -153,26 +153,26 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                   </p>
                   <ul className="space-y-2.5 text-sm text-slate-700">
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                       <span>
                         <strong>2 live classes/week</strong> (Fridays &amp; Saturdays, 2 hrs each)
                       </span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                       <span>
                         <strong>24/7 Young App Builders portal</strong> for weekly projects &amp;
                         quizzes
                       </span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                       <span>
                         <strong>100% recorded live classes</strong> for easy rewatch anytime
                       </span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                       <span>
                         <strong>Parent progress updates</strong> &amp; digital certificates
                       </span>
@@ -205,7 +205,7 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
         <div className="mt-8">
           <div className="flex items-center justify-between mb-3">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Coming Next at NAX Academy (Priority Waitlist Open)
+              Coming Next at NAX Tech Academy (Priority Waitlist Open)
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

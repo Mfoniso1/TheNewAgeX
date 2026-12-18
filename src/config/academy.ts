@@ -54,7 +54,7 @@ export interface FaqItem {
 }
 
 export const ACADEMY_CONFIG = {
-  brandName: 'NAX Academy',
+  brandName: 'NAX Tech Academy',
   legacyName: 'The New Age X',
   parentCompany: 'Page Solutions Ltd',
   rcNumber: 'RC 9478749',
@@ -140,7 +140,7 @@ export function getNextCohortInfo(referenceDate: Date = new Date()): CohortInfo 
 export function getFreeTrialWhatsAppUrl(): string {
   const cohort = getNextCohortInfo();
   return `https://wa.me/${ACADEMY_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    `Hello ${ACADEMY_CONFIG.parentCompany} / NAX Academy! I would like to book a Free 30-Min Trial / Assessment Class for my child ahead of the ${cohort.monthYear} Cohort.`
+    `Hello ${ACADEMY_CONFIG.parentCompany} / NAX Tech Academy! I would like to book a Free 30-Min Trial / Assessment Class for my child ahead of the ${cohort.monthYear} Cohort.`
   )}`;
 }
 
@@ -376,9 +376,9 @@ export const HOW_IT_WORKS_STEPS = [
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Is NAX Academy registered and trustworthy?',
+    question: 'Is NAX Tech Academy registered and trustworthy?',
     answer:
-      'Yes. NAX Academy (The New Age X) is an online learning product built and operated by Page Solutions Ltd (RC 9478749), based in Port Harcourt, Nigeria. All payments go directly to our corporate Polaris Bank account (Page Solutions Ltd).',
+      'Yes. NAX Tech Academy (The New Age X) is an online learning product built and operated by Page Solutions Ltd (RC 9478749), based in Port Harcourt, Nigeria. All payments go directly to our corporate Polaris Bank account (Page Solutions Ltd).',
   },
   {
     question: 'When are live classes held, and how many hours per week?',

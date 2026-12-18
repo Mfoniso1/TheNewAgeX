@@ -16,7 +16,7 @@ export const Layout = () => {
     <div className="min-h-screen flex flex-col bg-nax-surface text-slate-700">
       {/* Subtle Top Scroll Progress Bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-0.5 bg-emerald-600 z-[60] origin-left"
+        className="fixed top-0 left-0 right-0 h-0.5 bg-blue-600 z-[60] origin-left"
         style={{ scaleX }}
       />
 

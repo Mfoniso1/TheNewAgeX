@@ -66,7 +66,7 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
   };
 
   const waUrl = `https://wa.me/${ACADEMY_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    `Hello ${ACADEMY_CONFIG.parentCompany} / NAX Academy! Please add my child (Age ${childAge}) to the priority waitlist for ${track.title} (${track.softwareName}). Parent: ${parentName}, Contact: ${contact}.`
+    `Hello ${ACADEMY_CONFIG.parentCompany} / ${ACADEMY_CONFIG.brandName}! Please add my child (Age ${childAge}) to the priority waitlist for ${track.title} (${track.softwareName}). Parent: ${parentName}, Contact: ${contact}.`
   )}`;
 
   return (
@@ -133,7 +133,7 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
                       href={waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="nax-btn-primary w-full text-sm"
+                      className="nax-btn-whatsapp w-full text-sm"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Confirm on WhatsApp (Optional)</span>

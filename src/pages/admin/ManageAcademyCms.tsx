@@ -112,7 +112,7 @@ export const ManageAcademyCms: React.FC = () => {
   return (
     <div className="space-y-6 text-white">
       <div>
-        <h1 className="text-2xl font-bold text-white">NAX Academy CMS &amp; Leads</h1>
+        <h1 className="text-2xl font-bold text-white">NAX Tech Academy CMS &amp; Leads</h1>
         <p className="text-sm text-zinc-400 mt-1">
           Manage parent enrollments, waitlist signups, testimonials, student project showcases, and instructor bios.
         </p>

@@ -81,14 +81,14 @@ export const Login: React.FC = () => {
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-nax-surface px-4 py-12">
       <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-8 shadow-xl shadow-slate-900/5">
-        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-700 mb-4">
+        <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-semibold text-blue-700 mb-4">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>{ACADEMY_CONFIG.brandName} · Admin Portal</span>
         </div>
 
-        <h1 className="text-2xl font-extrabold text-slate-950">Admin Sign In</h1>
+        <h1 className="text-2xl font-extrabold text-nax-navy">Admin Sign In</h1>
         <p className="text-sm text-slate-500 mt-1 mb-6">
-          Sign in with your NAX Academy admin credentials to manage enrollments, waitlist leads,
+          Sign in with your {ACADEMY_CONFIG.brandName} admin credentials to manage enrollments, waitlist leads,
           testimonials, student projects, and instructors.
         </p>
 

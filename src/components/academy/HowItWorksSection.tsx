@@ -18,7 +18,7 @@ const weeklyRhythm = [
     description:
       'Your child joins a small live class (max 20 students) where our instructor introduces the week’s coding concept step-by-step.',
     icon: Video,
-    badgeClass: 'bg-emerald-100 text-emerald-800',
+    badgeClass: 'bg-teal-100 text-teal-800',
   },
   {
     day: 'Saturday',
@@ -70,10 +70,10 @@ export const HowItWorksSection: React.FC = () => {
         {/* Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">
               How a Typical Week Looks
             </p>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-950">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-nax-navy">
               Fits Around School, Homework &amp; Family Time
             </h2>
             <p className="text-slate-600 mt-2.5 text-sm sm:text-base">
@@ -82,10 +82,10 @@ export const HowItWorksSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-xs sm:text-sm text-slate-700 shrink-0 self-start md:self-auto">
-            <Calendar className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="inline-flex items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-xs sm:text-sm text-amber-950 shrink-0 self-start md:self-auto">
+            <Calendar className="w-4 h-4 text-amber-600 shrink-0" />
             <span>
-              Next Cohort: <strong className="text-slate-950">{nextCohort.startDateLabel}</strong>
+              Next Cohort: <strong className="text-nax-navy">{nextCohort.startDateLabel}</strong>
             </span>
           </div>
         </div>
@@ -127,7 +127,7 @@ export const HowItWorksSection: React.FC = () => {
               const Icon = feat.icon;
               return (
                 <div key={feat.title} className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200/80 text-teal-700 flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>

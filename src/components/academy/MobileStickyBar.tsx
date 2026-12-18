@@ -33,7 +33,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
 
   const breakdown = calculatePlanPricing(selectedPlan, appliedPromo);
   const whatsappUrl = `https://wa.me/${ACADEMY_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    `Hello ${ACADEMY_CONFIG.parentCompany} / NAX Academy! I have a quick question about enrolling my child in Young App Builders.`
+    `Hello ${ACADEMY_CONFIG.parentCompany} / ${ACADEMY_CONFIG.brandName}! I have a quick question about enrolling my child in Young App Builders.`
   )}`;
 
   return (

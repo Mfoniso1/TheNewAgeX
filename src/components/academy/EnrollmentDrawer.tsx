@@ -113,7 +113,7 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
       .join('\n');
 
     return [
-      `Hello ${ACADEMY_CONFIG.parentCompany} / NAX Academy Admissions!`,
+      `Hello ${ACADEMY_CONFIG.parentCompany} / ${ACADEMY_CONFIG.brandName} Admissions!`,
       `I would like to complete enrollment for Young App Builders (YAB):`,
       ``,
       `Cohort: ${nextCohort.monthYear} (Starts ${nextCohort.startDateLabel})`,
@@ -207,10 +207,10 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
             {/* Header */}
             <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between bg-white shrink-0">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
                   Step 4 · Parent Enrollment
                 </p>
-                <h2 className="text-xl font-extrabold text-slate-950">
+                <h2 className="text-xl font-extrabold text-nax-navy">
                   Enroll in Young App Builders
                 </h2>
               </div>
@@ -227,7 +227,7 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
             {/* Body */}
             <div className="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-5">
               {/* Pre-filled Plan Summary + Quick Plan Switcher */}
-              <div className="rounded-2xl bg-slate-900 text-white p-4 space-y-3">
+              <div className="rounded-2xl bg-nax-navy text-white p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2 text-xs text-slate-300">
                   <span>Coding &amp; App Building (YAB)</span>
                   <select
@@ -354,7 +354,7 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="nax-btn-primary w-full text-sm"
+                      className="nax-btn-whatsapp w-full text-sm"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Send Receipt / Confirm on WhatsApp</span>
@@ -477,11 +477,11 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                   </div>
 
                   {/* Fixed Cohort & Schedule Note */}
-                  <div className="rounded-xl bg-emerald-50/70 border border-emerald-200/80 px-3.5 py-3 text-xs text-emerald-950 space-y-1">
+                  <div className="rounded-xl bg-nax-sky/60 border border-blue-200/80 px-3.5 py-3 text-xs text-nax-navy space-y-1">
                     <p className="font-bold">
                       Live Schedule: {ACADEMY_CONFIG.schedule.liveDays} ({ACADEMY_CONFIG.schedule.classDuration})
                     </p>
-                    <p className="text-emerald-800">
+                    <p className="text-slate-600">
                       Next Cohort starts <strong>{nextCohort.startDateLabel}</strong>. All sessions
                       are recorded for easy rewatch.
                     </p>

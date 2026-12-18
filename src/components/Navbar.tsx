@@ -38,10 +38,10 @@ export const Navbar = () => {
         <div className="flex items-center justify-between h-18 sm:h-20">
           {/* Brand Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <Logo className="w-9 h-9 text-emerald-600 group-hover:scale-105 transition-transform shrink-0" />
+            <Logo className="w-9 h-9 group-hover:scale-105 transition-transform shrink-0" />
             <div className="flex flex-col">
-              <span className="font-display font-extrabold text-lg sm:text-xl text-slate-900 leading-none tracking-tight">
-                NAX <span className="text-emerald-600">Academy</span>
+              <span className="font-display font-extrabold text-base sm:text-xl text-nax-navy leading-none tracking-tight">
+                NAX <span className="text-blue-600">Tech Academy</span>
               </span>
               <span className="text-[11px] font-medium text-slate-500 mt-0.5">
                 The New Age X · {ACADEMY_CONFIG.parentCompany}
@@ -56,7 +56,7 @@ export const Navbar = () => {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleSectionClick(e, link.href)}
-                className="text-sm font-medium text-slate-600 hover:text-emerald-700 transition-colors"
+                className="text-sm font-medium text-slate-600 hover:text-blue-700 transition-colors"
               >
                 {link.name}
               </a>
@@ -69,7 +69,7 @@ export const Navbar = () => {
               href={ACADEMY_CONFIG.studentPortalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-emerald-700 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-emerald-200 hover:bg-emerald-50/50 transition-all"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-nax-navy hover:text-blue-700 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-blue-200 hover:bg-blue-50/50 transition-all"
             >
               <span>Student Portal (YAB)</span>
               <ExternalLink className="w-3.5 h-3.5 opacity-70" />
@@ -89,7 +89,7 @@ export const Navbar = () => {
             <a
               href="#pricing"
               onClick={(e) => handleSectionClick(e, '#pricing')}
-              className="inline-flex items-center bg-emerald-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-xs hover:bg-emerald-700 transition-colors"
+              className="inline-flex items-center bg-blue-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg shadow-xs hover:bg-blue-700 transition-colors"
             >
               Enroll Now
             </a>
@@ -97,7 +97,7 @@ export const Navbar = () => {
               type="button"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle navigation menu"
-              className="text-slate-600 hover:text-slate-900 p-2 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+              className="text-slate-600 hover:text-nax-navy p-2 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -120,7 +120,7 @@ export const Navbar = () => {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleSectionClick(e, link.href)}
-                  className="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                  className="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
                 >
                   {link.name}
                 </a>

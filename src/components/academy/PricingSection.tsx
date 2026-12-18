@@ -105,14 +105,14 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-2xl lg:mx-auto lg:text-center mb-8 sm:mb-12">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">
             Simple, Transparent Tuition
           </p>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-950">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-nax-navy">
             Choose Your Young App Builders Plan
           </h2>
           <p className="text-slate-600 mt-2.5 text-sm sm:text-base">
-            Starts at <strong className="font-mono text-slate-900">₦30,000/month</strong> for 8 live
+            Starts at <strong className="font-mono text-nax-navy">₦30,000/month</strong> for 8 live
             sessions (16 hrs/mo) + 24/7 portal &amp; recordings. Save up to <strong>20%</strong> on
             longer plans.
           </p>
@@ -137,7 +137,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   onClick={() => handlePlanChange(plan)}
                   className={`relative rounded-xl py-2.5 px-1 text-center transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-emerald-600 text-white shadow-sm'
+                      ? 'bg-blue-600 text-white shadow-sm'
                       : 'text-slate-700 hover:bg-slate-50'
                   }`}
                 >
@@ -147,7 +147,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   {plan.discountPercent > 0 ? (
                     <span
                       className={`block text-[10px] font-bold mt-0.5 ${
-                        isSelected ? 'text-emerald-100' : 'text-emerald-700'
+                        isSelected ? 'text-amber-300' : 'text-emerald-700'
                       }`}
                     >
                       -{plan.discountPercent}%
@@ -155,7 +155,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   ) : (
                     <span
                       className={`block text-[10px] mt-0.5 ${
-                        isSelected ? 'text-emerald-100' : 'text-slate-400'
+                        isSelected ? 'text-blue-100' : 'text-slate-400'
                       }`}
                     >
                       Base
@@ -181,7 +181,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   onClick={() => handlePlanChange(plan)}
                   className={`w-full text-left rounded-2xl border-2 p-5 transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-white border-emerald-600 shadow-md shadow-emerald-900/5 ring-2 ring-emerald-600/15'
+                      ? 'bg-white border-blue-600 shadow-md shadow-blue-900/5 ring-2 ring-blue-600/15'
                       : 'bg-white/90 border-slate-200 hover:border-slate-300 hover:bg-white'
                   }`}
                 >
@@ -190,7 +190,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                       <div
                         className={`w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5 shrink-0 ${
                           isSelected
-                            ? 'border-emerald-600 bg-emerald-600 text-white'
+                            ? 'border-blue-600 bg-blue-600 text-white'
                             : 'border-slate-300 bg-white'
                         }`}
                       >
@@ -199,15 +199,15 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-lg font-extrabold text-slate-950">
+                          <span className="text-lg font-extrabold text-nax-navy">
                             {plan.label}
                           </span>
                           {plan.badge && (
                             <span
                               className={`text-[11px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full ${
                                 plan.id === '6-months'
-                                  ? 'bg-emerald-100 text-emerald-800'
-                                  : 'bg-slate-900 text-white'
+                                  ? 'bg-amber-100 text-amber-900'
+                                  : 'bg-nax-navy text-white'
                               }`}
                             >
                               {plan.badge}
@@ -246,10 +246,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
           {/* Live Tuition Summary Card (Immediate on Mobile + Sticky on Desktop) */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="rounded-3xl bg-white border border-slate-200 shadow-xl shadow-slate-900/5 overflow-hidden">
-              <div className="bg-slate-900 text-white px-6 py-5">
+            <div className="rounded-3xl bg-white border border-slate-200 shadow-xl shadow-nax-navy/5 overflow-hidden">
+              <div className="bg-nax-navy text-white px-6 py-5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-amber-400">
                     {selectedPlan.badge || 'Selected Plan'}
                   </span>
                   <span className="text-xs font-mono bg-white/10 px-2.5 py-0.5 rounded-full text-slate-200">
@@ -287,7 +287,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 <ul className="space-y-2 text-sm text-slate-700">
                   {selectedPlan.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -402,9 +402,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
                 {/* Trust Footer */}
                 <div className="flex items-center justify-center gap-2 text-xs text-slate-500 text-center">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-teal-600 shrink-0" />
                   <span>
-                    Corporate transfer to <strong className="text-slate-700">{ACADEMY_CONFIG.parentCompany}</strong> · Instant WhatsApp confirmation
+                    Corporate transfer to <strong className="text-nax-navy">{ACADEMY_CONFIG.parentCompany}</strong> · Instant WhatsApp confirmation
                   </span>
                 </div>
               </div>
