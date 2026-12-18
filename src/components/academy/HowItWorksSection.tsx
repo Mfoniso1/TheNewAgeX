@@ -10,6 +10,7 @@ import {
   Calendar,
 } from 'lucide-react';
 import { ACADEMY_CONFIG, getNextCohortInfo } from '@/src/config/academy';
+import { useAutoCarousel } from '@/src/hooks/useAutoCarousel';
 
 const weeklyRhythm = [
   {
@@ -73,6 +74,11 @@ const homeFeatures = [
 
 export const HowItWorksSection: React.FC = () => {
   const nextCohort = getNextCohortInfo();
+  const weeklyCarousel = useAutoCarousel({
+    itemCount: weeklyRhythm.length,
+    intervalMs: 4000,
+    resumeAfterMs: 8000,
+  });
 
   return (
     <section id="how-it-works" className="py-14 sm:py-20 bg-white">
@@ -109,13 +115,21 @@ export const HowItWorksSection: React.FC = () => {
         {/* Mobile Swipe Hint */}
         <div className="flex items-center justify-between mb-2.5 md:hidden">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            Weekly Rhythm
+            Weekly Rhythm ({weeklyCarousel.activeIndex + 1}/{weeklyRhythm.length})
           </span>
-          <span className="text-[11px] font-semibold text-blue-600">Swipe cards →</span>
+          <span className="text-[11px] font-semibold text-blue-600">
+            {weeklyCarousel.isPaused ? 'Swipe cards →' : 'Auto-gliding · Swipe anytime'}
+          </span>
         </div>
 
-        {/* 3-Step Weekly Rhythm: Swipeable Snap Carousel on Mobile, 3-Column Grid on Desktop */}
-        <div className="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-3">
+        {/* 3-Step Weekly Rhythm: Auto-Moving Swipeable Snap Carousel on Mobile, 3-Column Grid on Desktop */}
+        <div
+          ref={weeklyCarousel.containerRef}
+          onScroll={weeklyCarousel.handleScroll}
+          onTouchStart={weeklyCarousel.pauseInteraction}
+          onPointerDown={weeklyCarousel.pauseInteraction}
+          className="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-3"
+        >
           {weeklyRhythm.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -141,6 +155,27 @@ export const HowItWorksSection: React.FC = () => {
                   <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
                 </div>
               </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Mobile Indicator Dots */}
+        <div className="flex md:hidden items-center justify-center gap-1.5 mt-2">
+          {weeklyRhythm.map((item, idx) => {
+            const active = weeklyCarousel.activeIndex === idx;
+            return (
+              <button
+                key={item.day}
+                type="button"
+                aria-label={`View ${item.day}`}
+                onClick={() => {
+                  weeklyCarousel.pauseInteraction();
+                  weeklyCarousel.scrollToIndex(idx);
+                }}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  active ? 'w-7 bg-blue-600' : 'w-2 bg-slate-300'
+                }`}
+              />
             );
           })}
         </div>

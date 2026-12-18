@@ -14,6 +14,7 @@ import {
   TrackId,
   YAB_TIERS,
 } from '@/src/config/academy';
+import { useAutoCarousel } from '@/src/hooks/useAutoCarousel';
 
 interface ExploreTracksSectionProps {
   selectedAge: AgeGroupId;
@@ -36,6 +37,11 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
 }) => {
   const tier = YAB_TIERS[selectedAge];
   const upcomingTracks = PROGRAM_TRACKS.slice(1);
+  const upcomingCarousel = useAutoCarousel({
+    itemCount: upcomingTracks.length,
+    intervalMs: 4500,
+    resumeAfterMs: 8000,
+  });
 
   return (
     <section id="programs" className="py-14 sm:py-20 bg-nax-surface">
@@ -212,16 +218,24 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
           </motion.div>
         </AnimatePresence>
 
-        {/* Coming Next: Horizontal Snap Carousel on Mobile, 2-Column on Desktop */}
+        {/* Coming Next: Auto-Moving Horizontal Snap Carousel on Mobile, 2-Column on Desktop */}
         <div className="mt-9">
           <div className="flex items-center justify-between mb-3">
             <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500">
               Coming Next at NAX Tech Academy
             </p>
-            <span className="md:hidden text-[11px] font-semibold text-blue-600">Swipe →</span>
+            <span className="md:hidden text-[11px] font-semibold text-blue-600">
+              {upcomingCarousel.isPaused ? 'Swipe →' : 'Auto-gliding · Swipe'}
+            </span>
           </div>
 
-          <div className="flex md:grid md:grid-cols-2 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2">
+          <div
+            ref={upcomingCarousel.containerRef}
+            onScroll={upcomingCarousel.handleScroll}
+            onTouchStart={upcomingCarousel.pauseInteraction}
+            onPointerDown={upcomingCarousel.pauseInteraction}
+            className="flex md:grid md:grid-cols-2 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2"
+          >
             {upcomingTracks.map((track) => {
               const isAnimation = track.id === 'animation';
               const Icon = isAnimation ? Clapperboard : Cpu;
@@ -254,13 +268,37 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                   </div>
                   <button
                     type="button"
-                    onClick={() => onOpenWaitlist(track.id, selectedAge)}
+                    onClick={() => {
+                      upcomingCarousel.pauseInteraction();
+                      onOpenWaitlist(track.id, selectedAge);
+                    }}
                     className="nax-btn-secondary py-2.5 px-4 text-xs sm:text-sm shrink-0"
                   >
                     <Bell className="w-3.5 h-3.5" />
                     <span>Join Waitlist</span>
                   </button>
                 </div>
+              );
+            })}
+          </div>
+
+          {/* Mobile Indicator Dots */}
+          <div className="flex md:hidden items-center justify-center gap-1.5 mt-2">
+            {upcomingTracks.map((track, idx) => {
+              const active = upcomingCarousel.activeIndex === idx;
+              return (
+                <button
+                  key={track.id}
+                  type="button"
+                  aria-label={`View ${track.title}`}
+                  onClick={() => {
+                    upcomingCarousel.pauseInteraction();
+                    upcomingCarousel.scrollToIndex(idx);
+                  }}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    active ? 'w-7 bg-blue-600' : 'w-2 bg-slate-300'
+                  }`}
+                />
               );
             })}
           </div>

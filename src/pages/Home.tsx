@@ -21,8 +21,8 @@ export const Home = () => {
   // Interactive Age Tier state
   const [selectedAge, setSelectedAge] = useState<AgeGroupId>('10-13');
 
-  // Interactive Pricing & Promo state (default to 6 Months — Most Popular)
-  const [selectedPlan, setSelectedPlan] = useState<PricingPlan>(PRICING_PLANS[3]);
+  // Interactive Pricing & Promo state (starts at 1 Month for mobile carousel glide -> 3, 4, 6, 12 Mo)
+  const [selectedPlan, setSelectedPlan] = useState<PricingPlan>(PRICING_PLANS[0]);
   const [appliedPromo, setAppliedPromo] = useState<PromoCodeRule | null>(null);
 
   // Enrollment Drawer & Waitlist Modal state
@@ -60,13 +60,14 @@ export const Home = () => {
       {/* 3. Typical Week Rhythm (Fri / Sat / Mon-Thu) + Built for Nigerian Homes */}
       <HowItWorksSection />
 
-      {/* 4. Instant Mobile & Desktop Pricing Calculator */}
+      {/* 4. Instant Mobile Auto-Carousel & Desktop Pricing Calculator */}
       <PricingSection
         selectedPlan={selectedPlan}
         onSelectPlan={setSelectedPlan}
         appliedPromo={appliedPromo}
         onApplyPromo={setAppliedPromo}
         onEnrollSelected={() => setIsEnrollmentOpen(true)}
+        isEnrollmentOpen={isEnrollmentOpen}
       />
 
       {/* 5. CMS-Driven Social Proof (Projects, Testimonials, Instructors) */}

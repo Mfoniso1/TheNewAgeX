@@ -20,6 +20,7 @@ import {
   formatNaira,
   getNextCohortInfo,
 } from '@/src/config/academy';
+import { useAutoCarousel } from '@/src/hooks/useAutoCarousel';
 
 interface PricingSectionProps {
   selectedPlan: PricingPlan;
@@ -27,6 +28,7 @@ interface PricingSectionProps {
   appliedPromo: PromoCodeRule | null;
   onApplyPromo: (promo: PromoCodeRule | null) => void;
   onEnrollSelected: () => void;
+  isEnrollmentOpen?: boolean;
 }
 
 export const PricingSection: React.FC<PricingSectionProps> = ({
@@ -35,17 +37,56 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   appliedPromo,
   onApplyPromo,
   onEnrollSelected,
+  isEnrollmentOpen = false,
 }) => {
   const [promoInput, setPromoInput] = useState(appliedPromo?.code || '');
+  const [promoFocused, setPromoFocused] = useState(false);
   const [promoFeedback, setPromoFeedback] = useState<{
     type: 'success' | 'error' | 'info';
     message: string;
   } | null>(null);
 
+  const selectedIndex = Math.max(
+    0,
+    PRICING_PLANS.findIndex((p) => p.id === selectedPlan.id)
+  );
+
+  const handlePlanChange = (plan: PricingPlan) => {
+    onSelectPlan(plan);
+    if (appliedPromo && !appliedPromo.stackable && plan.discountPercent > 0) {
+      setPromoFeedback({
+        type: 'info',
+        message: `${appliedPromo.code} applies to standard plans only (your ${plan.discountPercent}% plan discount is applied instead).`,
+      });
+    } else if (appliedPromo) {
+      setPromoFeedback({
+        type: 'success',
+        message: `${appliedPromo.code} applied — ${appliedPromo.description}`,
+      });
+    }
+  };
+
+  // Mobile 5-Plan Auto-Carousel: starts at 1 Month -> glides through 3, 4, 6, 12 Months
+  // Pauses permanently as soon as user interacts, focuses promo, or opens Enrollment Sheet
+  const carousel = useAutoCarousel({
+    itemCount: PRICING_PLANS.length,
+    intervalMs: 4500,
+    initialIndex: selectedIndex,
+    paused: isEnrollmentOpen || promoFocused || Boolean(appliedPromo),
+    resumeAfterMs: null,
+    onIndexChange: (idx) => {
+      const nextPlan = PRICING_PLANS[idx];
+      if (nextPlan && nextPlan.id !== selectedPlan.id) {
+        handlePlanChange(nextPlan);
+      }
+    },
+  });
+
   const breakdown = calculatePlanPricing(selectedPlan, appliedPromo);
   const nextCohort = getNextCohortInfo();
 
   const handleApplyPromoCode = (rawCode?: string) => {
+    carousel.pauseInteraction();
     const code = (rawCode ?? promoInput).trim().toUpperCase();
     if (!code) {
       setPromoFeedback({ type: 'error', message: 'Enter a promo code to apply.' });
@@ -85,21 +126,6 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
     setPromoFeedback(null);
   };
 
-  const handlePlanChange = (plan: PricingPlan) => {
-    onSelectPlan(plan);
-    if (appliedPromo && !appliedPromo.stackable && plan.discountPercent > 0) {
-      setPromoFeedback({
-        type: 'info',
-        message: `${appliedPromo.code} applies to standard plans only (your ${plan.discountPercent}% plan discount is applied instead).`,
-      });
-    } else if (appliedPromo) {
-      setPromoFeedback({
-        type: 'success',
-        message: `${appliedPromo.code} applied — ${appliedPromo.description}`,
-      });
-    }
-  };
-
   return (
     <section id="pricing" className="py-14 sm:py-20 bg-nax-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -128,51 +154,107 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           </div>
         </motion.div>
 
-        {/* MOBILE ONLY: Spring-Animated Segmented Duration Bar */}
-        <div className="lg:hidden mb-4">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-            Tap a Duration to See Instant Savings
-          </p>
-          <div className="grid grid-cols-5 gap-1 bg-white p-1.5 rounded-2xl shadow-[0_6px_24px_rgba(11,31,58,0.06)] ring-1 ring-slate-900/5">
-            {PRICING_PLANS.map((plan) => {
+        {/* MOBILE ONLY: Auto-Moving 5-Plan Swipeable Carousel (1 Mo -> 3 Mo -> 4 Mo -> 6 Mo -> 1 Yr) */}
+        <div className="lg:hidden mb-6">
+          <div className="flex items-center justify-between mb-2.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              {selectedPlan.label} ({selectedIndex + 1}/{PRICING_PLANS.length})
+            </span>
+            <span className="text-[11px] font-semibold text-blue-600">
+              {carousel.isPaused ? 'Swipe plans →' : 'Auto-gliding · Swipe anytime'}
+            </span>
+          </div>
+
+          <div
+            ref={carousel.containerRef}
+            onScroll={carousel.handleScroll}
+            onTouchStart={carousel.pauseInteraction}
+            onPointerDown={carousel.pauseInteraction}
+            className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-3"
+          >
+            {PRICING_PLANS.map((plan, idx) => {
+              const planCalc = calculatePlanPricing(plan, null);
               const isSelected = selectedPlan.id === plan.id;
+
               return (
                 <button
                   key={plan.id}
                   type="button"
-                  onClick={() => handlePlanChange(plan)}
-                  className={`relative z-10 rounded-xl py-2.5 px-1 text-center transition-colors cursor-pointer ${
-                    isSelected ? 'text-white' : 'text-slate-700 hover:text-nax-navy'
+                  onClick={() => {
+                    carousel.pauseInteraction();
+                    carousel.scrollToIndex(idx);
+                    handlePlanChange(plan);
+                  }}
+                  className={`snap-center shrink-0 w-[84%] sm:w-[68%] text-left rounded-3xl p-5 transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-white shadow-[0_14px_36px_rgba(37,99,235,0.14)] ring-2 ring-blue-600'
+                      : 'bg-white/90 shadow-[0_6px_20px_rgba(11,31,58,0.05)] ring-1 ring-slate-900/5'
                   }`}
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="mobilePlanPill"
-                      transition={{ type: 'spring', stiffness: 430, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-blue-600 shadow-sm shadow-blue-600/25 -z-10"
-                    />
-                  )}
-                  <span className="block text-xs font-extrabold leading-tight">
-                    {plan.shortLabel}
-                  </span>
-                  {plan.discountPercent > 0 ? (
-                    <span
-                      className={`block text-[10px] font-bold mt-0.5 ${
-                        isSelected ? 'text-amber-300' : 'text-emerald-700'
-                      }`}
-                    >
-                      -{plan.discountPercent}%
+                  <div className="flex items-start justify-between gap-2 mb-3">
+                    <div>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="text-lg font-extrabold text-nax-navy">{plan.label}</span>
+                        {plan.badge && (
+                          <span
+                            className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full ${
+                              plan.id === '6-months'
+                                ? 'bg-amber-100 text-amber-900'
+                                : 'bg-nax-navy text-white'
+                            }`}
+                          >
+                            {plan.badge}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-slate-500 mt-0.5">{plan.positioning}</p>
+                    </div>
+
+                    {plan.discountPercent > 0 && (
+                      <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 ring-1 ring-emerald-200 px-2.5 py-0.5 rounded-full shrink-0">
+                        -{plan.discountPercent}%
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-baseline justify-between pt-3 border-t border-slate-100">
+                    <div>
+                      <span className="text-2xl font-extrabold font-mono tabular-price text-nax-navy">
+                        {formatNaira(planCalc.finalTotal)}
+                      </span>
+                      {plan.discountPercent > 0 && (
+                        <span className="ml-2 text-xs font-mono tabular-price text-slate-400 line-through">
+                          {formatNaira(planCalc.regularTotal)}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-xs font-mono tabular-price font-bold text-emerald-700">
+                      {formatNaira(planCalc.effectiveMonthly)}/mo
                     </span>
-                  ) : (
-                    <span
-                      className={`block text-[10px] mt-0.5 ${
-                        isSelected ? 'text-blue-100' : 'text-slate-400'
-                      }`}
-                    >
-                      Base
-                    </span>
-                  )}
+                  </div>
                 </button>
+              );
+            })}
+          </div>
+
+          {/* Clickable Indicator Pills */}
+          <div className="flex items-center justify-center gap-1.5 mt-2">
+            {PRICING_PLANS.map((plan, idx) => {
+              const active = selectedPlan.id === plan.id;
+              return (
+                <button
+                  key={plan.id}
+                  type="button"
+                  aria-label={`Select ${plan.label}`}
+                  onClick={() => {
+                    carousel.pauseInteraction();
+                    carousel.scrollToIndex(idx);
+                    handlePlanChange(plan);
+                  }}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    active ? 'w-7 bg-blue-600' : 'w-2 bg-slate-300 hover:bg-slate-400'
+                  }`}
+                />
               );
             })}
           </div>
@@ -319,6 +401,11 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                         id="promo-code-input"
                         type="text"
                         value={promoInput}
+                        onFocus={() => {
+                          setPromoFocused(true);
+                          carousel.pauseInteraction();
+                        }}
+                        onBlur={() => setPromoFocused(false)}
                         onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
@@ -404,7 +491,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 {/* Primary Enrollment CTA */}
                 <button
                   type="button"
-                  onClick={onEnrollSelected}
+                  onClick={() => {
+                    carousel.pauseInteraction();
+                    onEnrollSelected();
+                  }}
                   className="nax-btn-primary w-full py-3.5 text-base"
                 >
                   <span>Enroll with {selectedPlan.label} Plan</span>
