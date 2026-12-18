@@ -75,14 +75,14 @@ function buildTourScenes(): Record<TourSceneId, TourScene> {
       id: 'welcome',
       stepLabel: 'Step 1 of 4 · Welcome',
       title: 'Turn Screen Time Into Real Skills',
-      script: `Welcome to NAX Tech Academy by Page Solutions Limited! Instead of your child just watching cartoons or gaming every weekend, imagine them building real websites and apps from age 7 to 17. How old is your child?`,
+      script: `Welcome to NAX Tech Academy by Page Solutions Limited! Instead of your child just watching cartoons or gaming every weekend, imagine them building real websites and apps from age 7 to 17. Tap your child's age button below — Ages 7 to 9, 10 to 13, or 14 to 17 — so I can show you what they will build.`,
     },
     'age-7-9': {
       id: 'age-7-9',
       stepLabel: 'Step 2 of 4 · Explorers (Ages 7–9)',
       title: 'Perfect for Young Beginners!',
       script:
-        'Awesome! They will start in our Explorers track on Young App Builders — learning typing drills, colors, images, and building their very first fun webpage step by step with a live instructor.',
+        "Awesome! They will start in our Explorers track on Young App Builders — learning typing drills, colors, images, and building their very first fun webpage step by step with a live instructor. Now tap 'How does it fit school and NEPA' below to hear our weekend schedule, or tap 'Jump straight to Fees and Discounts'.",
       action: { type: 'select_age_tier', target: '7-9' },
     },
     'age-10-13': {
@@ -90,7 +90,7 @@ function buildTourScenes(): Record<TourSceneId, TourScene> {
       stepLabel: 'Step 2 of 4 · Builders (Ages 10–13)',
       title: 'Our Most Popular Age Group!',
       script:
-        'Great age! In our Builders track on Young App Builders, your child will build multi-page HTML and CSS websites, interactive quizzes, and earn skill badges they can proudly show you.',
+        "Great age! In our Builders track on Young App Builders, your child will build multi-page HTML and CSS websites, interactive quizzes, and earn skill badges they can proudly show you. Now tap 'How does it fit school and NEPA' below to hear our weekend schedule, or tap 'Jump straight to Fees and Discounts'.",
       action: { type: 'select_age_tier', target: '10-13' },
     },
     'age-14-17': {
@@ -98,7 +98,7 @@ function buildTourScenes(): Record<TourSceneId, TourScene> {
       stepLabel: 'Step 2 of 4 · Innovators (Ages 14–17)',
       title: 'Real-World Teen Portfolio!',
       script:
-        'Perfect timing! Our Innovators track guides teens to build real-world responsive web apps, solve structured coding challenges, and launch a live portfolio before university.',
+        "Perfect timing! Our Innovators track guides teens to build real-world responsive web apps, solve structured coding challenges, and launch a live portfolio before university. Now tap 'How does it fit school and NEPA' below to hear our weekend schedule, or tap 'Jump straight to Fees and Discounts'.",
       action: { type: 'select_age_tier', target: '14-17' },
     },
     schedule: {
@@ -106,14 +106,14 @@ function buildTourScenes(): Record<TourSceneId, TourScene> {
       stepLabel: 'Step 3 of 4 · Fits School & NEPA',
       title: 'Weekend Live Classes + 100% Recorded',
       script:
-        'Live classes hold Fridays and Saturdays for 2 hours each, so they never clash with weekday homework. And if NEPA takes light or network fluctuates, every single class is 100 percent recorded for easy rewatch!',
+        "Live classes hold Fridays and Saturdays for 2 hours each, so they never clash with weekday homework. And if NEPA takes light or network fluctuates, every single class is 100 percent recorded for easy rewatch! Tap 'See Tuition and Save up to 20 percent' below to check our plans, or tap 'Browse All 2027 Monthly Cohorts'.",
       action: { type: 'scroll_to_section', target: '#how-it-works' },
     },
     close: {
       id: 'close',
       stepLabel: 'Step 4 of 4 · Tuition & Next Step',
       title: 'Flexible Plans + 10% Sibling Off',
-      script: `Tuition starts at 30,000 Naira a month, or save 12 percent on 6 months and 20 percent on a full year, plus an automatic 10 percent sibling discount. Would you like to enroll for ${nextCohort.monthYear}, book a free 30-minute trial, or chat with our admissions staff?`,
+      script: `Tuition starts at 30,000 Naira a month, or save 12 percent on 6 months and 20 percent on a full year, plus an automatic 10 percent sibling discount. Tap 'Enroll Now' below to lock in a seat for ${nextCohort.monthYear}, tap 'Book Free 30-Min Trial' to try a class first, or tap 'Real Staff' or 'Ask NAX AI' to continue chatting with us!`,
       action: { type: 'select_plan', target: '6-months' },
     },
   };
