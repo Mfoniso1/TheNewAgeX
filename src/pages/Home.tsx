@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import {
   AgeGroupId,
+  COHORTS_2027,
   MonthlyCohort,
   PRICING_PLANS,
   PricingPlan,
   PromoCodeRule,
   TrackId,
+  YAB_TIERS,
   getActiveCohort,
 } from '@/src/config/academy';
 import { HeroSection } from '@/src/components/academy/HeroSection';
@@ -19,6 +21,10 @@ import { EnrollmentDrawer } from '@/src/components/academy/EnrollmentDrawer';
 import { WaitlistModal, WaitlistTarget } from '@/src/components/academy/WaitlistModal';
 import { FloatingWhatsAppButton } from '@/src/components/academy/FloatingWhatsAppButton';
 import { MobileStickyBar } from '@/src/components/academy/MobileStickyBar';
+import {
+  VoiceAdvisorWidget,
+  VoiceAgentAction,
+} from '@/src/components/academy/VoiceAdvisorWidget';
 
 export const Home = () => {
   // Interactive Age Tier state
@@ -59,6 +65,59 @@ export const Home = () => {
     setWaitlistTarget({ kind: 'cohort', cohort });
   };
 
+  // Real-time page navigation & deal-closing actions triggered by NAX Voice Advisor
+  const handleVoiceAction = (action: VoiceAgentAction): string | null => {
+    switch (action.type) {
+      case 'scroll_to_section': {
+        const target = action.target || '#programs';
+        scrollToSection(target);
+        return `Scrolled to ${target.replace('#', '').replace('-', ' ')}`;
+      }
+      case 'select_age_tier': {
+        const age = action.target as AgeGroupId;
+        if (age && YAB_TIERS[age]) {
+          setSelectedAge(age);
+          scrollToSection('#programs');
+          return `Switched to ${YAB_TIERS[age].name} (${YAB_TIERS[age].ageLabel})`;
+        }
+        return null;
+      }
+      case 'select_plan': {
+        const found = PRICING_PLANS.find((p) => p.id === action.target);
+        if (found) {
+          setSelectedPlan(found);
+          scrollToSection('#pricing');
+          return `Selected ${found.label} Plan`;
+        }
+        return null;
+      }
+      case 'open_enrollment': {
+        if (action.target && action.target !== 'current') {
+          const found = PRICING_PLANS.find((p) => p.id === action.target);
+          if (found) setSelectedPlan(found);
+        }
+        setIsEnrollmentOpen(true);
+        return 'Opened Enrollment Sheet';
+      }
+      case 'open_cohort_waitlist': {
+        const foundCohort = COHORTS_2027.find((c) => c.id === action.target);
+        if (foundCohort) {
+          setWaitlistTarget({ kind: 'cohort', cohort: foundCohort });
+          return `Opened ${foundCohort.monthYear} Waitlist`;
+        }
+        scrollToSection('#cohorts');
+        return 'Opened 2027 Cohort Calendar';
+      }
+      case 'open_track_waitlist': {
+        const trackId = action.target === 'robotics' ? 'robotics' : 'animation';
+        setWaitlistTarget({ kind: 'track', trackId });
+        return `Opened ${trackId === 'robotics' ? 'Buildray' : 'NAX Animation Studio'} Waitlist`;
+      }
+      default:
+        return null;
+    }
+  };
+
   return (
     <div className="bg-nax-surface pb-16 md:pb-0">
       {/* 1. Calm, High-Trust Hero + Interactive Young App Builders Workspace Preview */}
@@ -96,6 +155,9 @@ export const Home = () => {
 
       {/* 7. Parent Trust & FAQ */}
       <FaqSection />
+
+      {/* NAX Voice Advisor (OpenRouter + Live Page Navigation) */}
+      <VoiceAdvisorWidget onExecuteAction={handleVoiceAction} />
 
       {/* Desktop Floating WhatsApp Button */}
       <FloatingWhatsAppButton />
