@@ -7,11 +7,17 @@ import {
   Cpu,
   Bell,
   Code2,
+  Keyboard,
+  Star,
+  LayoutGrid,
+  ExternalLink,
 } from 'lucide-react';
 import {
+  ACADEMY_CONFIG,
   AgeGroupId,
   PROGRAM_TRACKS,
   TrackId,
+  YAB_PORTAL_PILLARS,
   YAB_TIERS,
 } from '@/src/config/academy';
 import { useAutoCarousel } from '@/src/hooks/useAutoCarousel';
@@ -177,8 +183,15 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                     <li className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                       <span>
-                        <strong>24/7 Young App Builders portal</strong> for weekly projects &amp;
-                        quizzes
+                        <strong>24/7 Typing &amp; Coding Lab</strong> + 10 progressive real-world
+                        projects on YAB
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                      <span>
+                        <strong>Memory Stars Recall Mode</strong> — kids code without peeking (zero
+                        copy-paste)
                       </span>
                     </li>
                     <li className="flex items-start gap-2.5">
@@ -217,6 +230,60 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
             </div>
           </motion.div>
         </AnimatePresence>
+
+        {/* Inside Young App Builders: 3 Portal Pillars (24/7 Typing Lab, Memory Stars, Learning Portal) */}
+        <div className="mt-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-teal-700">
+              Included 24/7 · Inside the Young App Builders Learning Portal
+            </p>
+            <a
+              href={ACADEMY_CONFIG.studentPortalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700"
+            >
+              <span>Preview Young App Builders Portal</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {YAB_PORTAL_PILLARS.map((pillar, idx) => {
+              const PillarIcon = idx === 0 ? Keyboard : idx === 1 ? Star : LayoutGrid;
+              const badgeStyles =
+                idx === 0
+                  ? 'bg-blue-50 text-blue-700 ring-blue-200/70'
+                  : idx === 1
+                  ? 'bg-amber-50 text-amber-800 ring-amber-200/70'
+                  : 'bg-teal-50 text-teal-700 ring-teal-200/70';
+
+              return (
+                <div
+                  key={pillar.title}
+                  className="nax-card p-5 flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div className="w-10 h-10 rounded-2xl bg-nax-surface ring-1 ring-slate-900/5 text-nax-navy flex items-center justify-center">
+                        <PillarIcon className="w-5 h-5 text-blue-600" />
+                      </div>
+                      <span
+                        className={`text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full ring-1 ${badgeStyles}`}
+                      >
+                        {pillar.badge}
+                      </span>
+                    </div>
+                    <h4 className="text-base font-extrabold text-nax-navy">{pillar.title}</h4>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                      {pillar.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
         {/* Coming Next: Auto-Moving Horizontal Snap Carousel on Mobile, 2-Column on Desktop */}
         <div className="mt-9">

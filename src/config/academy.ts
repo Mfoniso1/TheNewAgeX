@@ -286,39 +286,66 @@ export const YAB_TIERS: Record<AgeGroupId, LearningTier> = {
     id: '7-9',
     name: 'Explorers',
     ageLabel: 'Ages 7–9',
-    summary: 'Fun web foundations, typing drills, colors/images, and first mini-webpages.',
+    summary:
+      'Starter Track on the YAB Research & Solution Lab — kids type real HTML & CSS step-by-step in our 24/7 Typing Lab to solve everyday school and home problems.',
     projects: [
-      'Interactive "All About Me" mini-webpage',
-      'Color, shapes & picture storybook page',
-      'Weekly keyboard mastery & typing speed drills',
+      'Homework & Exam Timetable Board (School) — keeps every homework & Friday test clear on a parent’s phone',
+      'School Tuck-Shop & Pocket Money Guide (School) — neat snack menu webpage to practice budgeting',
+      'Healthy Family Lunch & Water Tracker (Home) — colorful meal cards & daily hydration checklist',
     ],
-    outcome: 'Builds early digital confidence and turns screen time into creative building.',
+    outcome:
+      'Builds real typing fluency, Memory Stars (no-peeking code recall), and early digital confidence.',
   },
   '10-13': {
     id: '10-13',
     name: 'Builders',
     ageLabel: 'Ages 10–13',
-    summary: 'Multi-page HTML & CSS websites, interactive quizzes, badges, and a personal project showcase.',
+    summary:
+      'Builder Track on the YAB Research & Solution Lab — students graduate to clickable links, status badges, visual cards, and real community problem-solving webpages.',
     projects: [
-      'Multi-page hobby or school club website (HTML & CSS)',
-      'Interactive trivia & quiz mini-app',
-      'Personal YAB project showcase with earned skill badges',
+      'Neighborhood Emergency & Help Card (Community) — clickable parent, clinic & power-fault links in one place',
+      'Rainy-Day Road & Flood Safety Board (Community) — safe route status board for cities like Port Harcourt & Lagos',
+      'School Lost & Found Notice Board (School) — visual webpage with photos & claim links for missing items',
     ],
-    outcome: 'Masters real web structure, styling, and problem-solving through guided projects.',
+    outcome:
+      'Masters structured HTML & CSS, independent recall via Memory Stars, and real-world problem solving.',
   },
   '14-17': {
     id: '14-17',
     name: 'Innovators',
     ageLabel: 'Ages 14–17',
-    summary: 'Real-world web apps, responsive layouts, structured coding challenges, and a deployable portfolio.',
+    summary:
+      'Creator, Champion & Capstone Track — teens graduate to reusable CSS classes, multi-section navigation, CSS Flexbox layouts, and a custom Capstone portfolio solution.',
     projects: [
-      'Responsive real-world web application',
-      'Structured JavaScript & UI coding challenges',
-      'Live, deployable student developer portfolio',
+      'Clean Compound & Recycling Club Page (Community) — graduates to clean reusable CSS classes inside <style>',
+      'Explore My City Mini-Guide (Culture) — mini travel site with smooth section navigation & local landmarks',
+      'School Football & Coding Club Hub (School) — CSS Flexbox team cards + final Capstone Solution Project',
     ],
-    outcome: 'Prepares teens with real-world software skills and a portfolio they can share proudly.',
+    outcome:
+      'Equips teens with real-world web engineering skills, 24/7 self-paced coding fluency, and a live portfolio.',
   },
 };
+
+export const YAB_PORTAL_PILLARS = [
+  {
+    badge: '24/7 Self-Paced',
+    title: 'Typing & Coding Lab',
+    description:
+      'Students practice typing real HTML & CSS step-by-step anytime between live classes while watching their webpage come alive instantly.',
+  },
+  {
+    badge: 'Zero Copy-Paste',
+    title: 'Memory Stars Recall Mode',
+    description:
+      'After guided steps, kids test their memory without peeking to earn Memory Stars — then customize the design to make the solution truly theirs.',
+  },
+  {
+    badge: '10 Progressive Projects',
+    title: 'Full Learning Portal & Smart Unlocks',
+    description:
+      'Tracks Projects Built (10), Memory Stars, and Steps Typed — with paced unlocks so students finish and master each project properly.',
+  },
+] as const;
 
 export const PROGRAM_TRACKS: ProgramTrack[] = [
   {

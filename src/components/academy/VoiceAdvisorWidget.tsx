@@ -80,25 +80,25 @@ function buildTourScenes(): Record<TourSceneId, TourScene> {
     'age-7-9': {
       id: 'age-7-9',
       stepLabel: 'Step 2 of 4 · Explorers (Ages 7–9)',
-      title: 'Perfect for Young Beginners!',
+      title: 'Starter Real-World Projects + Typing Lab!',
       script:
-        "Awesome! They will start in our Explorers track on Young App Builders — learning typing drills, colors, images, and building their very first fun webpage step by step with a live instructor. Now tap 'How does it fit school and NEPA' below to hear our weekend schedule, or tap 'Jump straight to Fees and Discounts'.",
+        "Awesome! They will use our 24/7 self-paced Typing and Coding Lab on Young App Builders to build real starter solutions like a Homework and Exam Timetable Board, a School Tuck-Shop Pocket Money Guide, and a Family Lunch Tracker — earning Memory Stars without copy-pasting. Now tap 'How does it fit school and NEPA' below, or tap 'Jump straight to Fees and Discounts'.",
       action: { type: 'select_age_tier', target: '7-9' },
     },
     'age-10-13': {
       id: 'age-10-13',
       stepLabel: 'Step 2 of 4 · Builders (Ages 10–13)',
-      title: 'Our Most Popular Age Group!',
+      title: 'Community Problem-Solving Projects!',
       script:
-        "Great age! In our Builders track on Young App Builders, your child will build multi-page HTML and CSS websites, interactive quizzes, and earn skill badges they can proudly show you. Now tap 'How does it fit school and NEPA' below to hear our weekend schedule, or tap 'Jump straight to Fees and Discounts'.",
+        "Great age! On our Young App Builders portal and 24/7 Typing Lab, they will build real community webpages like a Neighborhood Emergency Help Card, a Rainy-Day Road and Flood Safety Board for Port Harcourt and Lagos, and a School Lost and Found Board — earning Memory Stars from memory! Now tap 'How does it fit school and NEPA' below, or tap 'Jump straight to Fees and Discounts'.",
       action: { type: 'select_age_tier', target: '10-13' },
     },
     'age-14-17': {
       id: 'age-14-17',
       stepLabel: 'Step 2 of 4 · Innovators (Ages 14–17)',
-      title: 'Real-World Teen Portfolio!',
+      title: 'Creator, Champion & Capstone Portfolio!',
       script:
-        "Perfect timing! Our Innovators track guides teens to build real-world responsive web apps, solve structured coding challenges, and launch a live portfolio before university. Now tap 'How does it fit school and NEPA' below to hear our weekend schedule, or tap 'Jump straight to Fees and Discounts'.",
+        "Perfect timing! Teens progress through our 10-project Research Lab and 24/7 Typing and Coding Lab to build a Clean Compound Recycling page, an Explore My City Guide, a School Football and Coding Hub with CSS Flexbox, and a custom Capstone project. Now tap 'How does it fit school and NEPA' below, or tap 'Jump straight to Fees and Discounts'.",
       action: { type: 'select_age_tier', target: '14-17' },
     },
     schedule: {
