@@ -9,8 +9,12 @@ import {
   Tablet,
   Calendar,
 } from 'lucide-react';
-import { ACADEMY_CONFIG, getNextCohortInfo } from '@/src/config/academy';
+import { ACADEMY_CONFIG, AudienceMode, getNextCohortInfo } from '@/src/config/academy';
 import { useAutoCarousel } from '@/src/hooks/useAutoCarousel';
+
+interface HowItWorksSectionProps {
+  audience: AudienceMode;
+}
 
 const weeklyRhythm = [
   {
@@ -72,10 +76,45 @@ const homeFeatures = [
   },
 ];
 
-export const HowItWorksSection: React.FC = () => {
+const uniWeeklyRhythm = [
+  {
+    day: 'First Fri / Sat',
+    duration: 'Cohort Kickoff',
+    title: 'Onboarding & Roadmap',
+    description:
+      'Your cohort commences on the first Friday or Saturday of the month with custom learning platform access and your Web or Mobile project roadmap.',
+    icon: Video,
+    badgeClass: 'bg-teal-100 text-teal-800',
+    tint: 'from-teal-50/70 to-white',
+  },
+  {
+    day: 'Flexible Booking',
+    duration: 'Custom Learning Platform',
+    title: 'Book Mentors Around Lectures',
+    description:
+      'Book live 1-on-1 or small-group mentor sessions directly on your custom platform at times that fit your university timetable and exams.',
+    icon: Code2,
+    badgeClass: 'bg-blue-100 text-blue-800',
+    tint: 'from-blue-50/70 to-white',
+  },
+  {
+    day: '24/7 Portal',
+    duration: 'Self-Paced Production Builds',
+    title: 'Build, Review & Deploy Live',
+    description:
+      'Work through structured coding milestones anytime, submit code for mentor reviews, and ship real Web or Mobile apps to your portfolio.',
+    icon: Laptop,
+    badgeClass: 'bg-amber-100 text-amber-900',
+    tint: 'from-amber-50/70 to-white',
+  },
+];
+
+export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ audience }) => {
+  const isUni = audience === 'uni';
+  const activeRhythm = isUni ? uniWeeklyRhythm : weeklyRhythm;
   const nextCohort = getNextCohortInfo();
   const weeklyCarousel = useAutoCarousel({
-    itemCount: weeklyRhythm.length,
+    itemCount: activeRhythm.length,
     intervalMs: 4000,
     resumeAfterMs: 8000,
   });
@@ -96,11 +135,24 @@ export const HowItWorksSection: React.FC = () => {
               How a Typical Week Looks
             </p>
             <h2 className="text-[1.75rem] sm:text-4xl font-extrabold text-nax-navy leading-[1.12]">
-              Fits Around School, Homework &amp; Family Time
+              {isUni
+                ? 'Flexible Mentor Booking Built Around University Life'
+                : 'Fits Around School, Homework & Family Time'}
             </h2>
             <p className="text-slate-600 mt-2.5 text-[15px] sm:text-base">
-              No weekday evening rush — live classes hold every <strong>Friday &amp; Saturday</strong>,
-              with flexible self-paced practice during the week.
+              {isUni ? (
+                <>
+                  Commence on the <strong>first Friday or Saturday</strong> of your cohort, then
+                  book mentors flexibly on your custom learning platform around lectures &amp;
+                  exams.
+                </>
+              ) : (
+                <>
+                  No weekday evening rush — live classes hold every{' '}
+                  <strong>Friday &amp; Saturday</strong>, with flexible self-paced practice during
+                  the week.
+                </>
+              )}
             </p>
           </div>
 
@@ -130,7 +182,7 @@ export const HowItWorksSection: React.FC = () => {
           onPointerDown={weeklyCarousel.pauseInteraction}
           className="flex md:grid md:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-3"
         >
-          {weeklyRhythm.map((item, idx) => {
+          {activeRhythm.map((item, idx) => {
             const Icon = item.icon;
             return (
               <motion.div
@@ -161,7 +213,7 @@ export const HowItWorksSection: React.FC = () => {
 
         {/* Mobile Indicator Dots */}
         <div className="flex md:hidden items-center justify-center gap-1.5 mt-2">
-          {weeklyRhythm.map((item, idx) => {
+          {activeRhythm.map((item, idx) => {
             const active = weeklyCarousel.activeIndex === idx;
             return (
               <button

@@ -1,6 +1,19 @@
+export type AudienceMode = 'kids' | 'uni';
+export type UniTrackId = 'web-dev' | 'mobile-dev';
 export type AgeGroupId = '7-9' | '10-13' | '14-17';
 export type GoalId = 'coding' | 'animation' | 'robotics';
 export type TrackId = 'yab' | 'animation' | 'robotics';
+
+export interface UniTrack {
+  id: UniTrackId;
+  title: string;
+  badge: string;
+  tagline: string;
+  description: string;
+  stack: string[];
+  projects: string[];
+  outcome: string;
+}
 
 export interface LearningTier {
   id: AgeGroupId;
@@ -60,6 +73,7 @@ export const ACADEMY_CONFIG = {
   rcNumber: 'RC 9478749',
   location: 'Port Harcourt, Nigeria',
   baseMonthlyRate: 30000,
+  uniBaseMonthlyRate: 40000,
   siblingDiscountPercent: 10,
   currencySymbol: '₦',
   whatsappNumber: '2349162676176',
@@ -413,6 +427,99 @@ export const PROGRAM_TRACKS: ProgramTrack[] = [
   },
 ];
 
+export const UNI_TRACKS: Record<UniTrackId, UniTrack> = {
+  'web-dev': {
+    id: 'web-dev',
+    title: 'Full-Stack Web Development',
+    badge: 'Enrolling Now · 18+ & University',
+    tagline: 'Go from fundamentals to deploying production full-stack web applications.',
+    description:
+      'Designed around university timetables — commence on the first Friday or Saturday of your cohort, then book flexible live mentor sessions on your custom learning platform while building real-world apps.',
+    stack: ['HTML5 & Modern CSS', 'JavaScript & TypeScript', 'React & Tailwind', 'APIs, SQL & Supabase', 'Git & Deployment'],
+    projects: [
+      'Responsive business & SaaS landing web apps deployed live',
+      'Full-stack authenticated dashboard with real database & APIs',
+      'Production developer portfolio & GitHub profile ready for internships or freelance',
+    ],
+    outcome:
+      'Graduate with live deployed web apps and flexible mentor guidance that fits around lectures and exams.',
+  },
+  'mobile-dev': {
+    id: 'mobile-dev',
+    title: 'Mobile App Development',
+    badge: 'Enrolling Now · 18+ & University',
+    tagline: 'Design, build, and ship real cross-platform iOS & Android mobile applications.',
+    description:
+      'Learn modern mobile engineering on our custom learning platform with flexible mentor booking — commencing first Friday or Saturday of your chosen cohort month.',
+    stack: ['Mobile UI/UX Architecture', 'Cross-Platform (React Native / Flutter)', 'Auth & Cloud Databases', 'State & REST APIs', 'App Store & Play Store Prep'],
+    projects: [
+      'Interactive multi-screen mobile utility & campus companion app',
+      'Full-featured mobile app with user login, live data & push notifications',
+      'Deployable portfolio APK / demo build ready for clients or tech roles',
+    ],
+    outcome:
+      'Build real installable mobile apps for iOS & Android on a flexible mentor-guided university schedule.',
+  },
+};
+
+export const UNI_PRICING_PLANS: PricingPlan[] = [
+  {
+    id: 'uni-1-month',
+    months: 1,
+    label: '1 Month',
+    shortLabel: '1 Mo',
+    discountPercent: 0,
+    positioning: 'Starter / Flexible Monthly Access',
+    features: [
+      'Custom 18+ learning platform access (24/7)',
+      'Flexible mentor session booking around lectures',
+      'Cohort kickoff on first Friday or Saturday',
+    ],
+  },
+  {
+    id: 'uni-3-months',
+    months: 3,
+    label: '3 Months',
+    shortLabel: '3 Mo',
+    discountPercent: 5,
+    positioning: 'Save 5% (₦6,000 off) · 1 Full Semester Track',
+    features: [
+      'Complete core Web or Mobile foundation module',
+      'Flexible 1-on-1 & group mentor booking',
+      'First live deployed project & code review',
+    ],
+  },
+  {
+    id: 'uni-6-months',
+    months: 6,
+    label: '6 Months',
+    shortLabel: '6 Mo',
+    discountPercent: 7.5,
+    badge: 'Most Popular',
+    highlight: true,
+    positioning: 'Save 7.5% (₦18,000 off) · Portfolio Ready',
+    features: [
+      'Full-stack Web or Mobile App portfolio build',
+      'Flexible mentor booking + architecture reviews',
+      'Verified completion certificate & GitHub polish',
+    ],
+  },
+  {
+    id: 'uni-12-months',
+    months: 12,
+    label: '1 Year (12 Mo)',
+    shortLabel: '12 Mo',
+    discountPercent: 12.5,
+    badge: 'Best Value · ₦35k/mo',
+    positioning: '₦35,000/mo · Save ₦60,000 (12.5% Off)',
+    features: [
+      'Complete 1-Year Web or Mobile Engineering Mastery',
+      'Locked-in ₦35,000/mo rate (save ₦60,000)',
+      'Flexible mentor booking + Capstone production launch',
+    ],
+  },
+];
+
 export const PRICING_PLANS: PricingPlan[] = [
   {
     id: '1-month',
@@ -590,10 +697,11 @@ export function calculatePlanPricing(
   plan: PricingPlan,
   promo: PromoCodeRule | null,
   studentCount: number = 1,
-  autoSiblingDiscount: boolean = false
+  autoSiblingDiscount: boolean = false,
+  baseMonthlyRate: number = ACADEMY_CONFIG.baseMonthlyRate
 ): PriceBreakdown {
   const count = Math.max(1, studentCount);
-  const regularTotal = ACADEMY_CONFIG.baseMonthlyRate * plan.months * count;
+  const regularTotal = baseMonthlyRate * plan.months * count;
   const planDiscountAmount = Math.round((regularTotal * plan.discountPercent) / 100);
   const afterPlanDiscount = regularTotal - planDiscountAmount;
 

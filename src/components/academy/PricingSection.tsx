@@ -9,13 +9,18 @@ import {
   CheckCircle2,
   X,
   Users,
+  GraduationCap,
 } from 'lucide-react';
 import {
   ACADEMY_CONFIG,
+  AudienceMode,
   PRICING_PLANS,
   PROMO_CODES,
   PricingPlan,
   PromoCodeRule,
+  UNI_PRICING_PLANS,
+  UNI_TRACKS,
+  UniTrackId,
   calculatePlanPricing,
   formatNaira,
   getNextCohortInfo,
@@ -23,6 +28,9 @@ import {
 import { useAutoCarousel } from '@/src/hooks/useAutoCarousel';
 
 interface PricingSectionProps {
+  audience: AudienceMode;
+  onSelectAudience: (mode: AudienceMode) => void;
+  selectedUniTrack: UniTrackId;
   selectedPlan: PricingPlan;
   onSelectPlan: (plan: PricingPlan) => void;
   appliedPromo: PromoCodeRule | null;
@@ -32,6 +40,9 @@ interface PricingSectionProps {
 }
 
 export const PricingSection: React.FC<PricingSectionProps> = ({
+  audience,
+  onSelectAudience,
+  selectedUniTrack,
   selectedPlan,
   onSelectPlan,
   appliedPromo,
@@ -39,6 +50,12 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   onEnrollSelected,
   isEnrollmentOpen = false,
 }) => {
+  const isUni = audience === 'uni';
+  const activePlans = isUni ? UNI_PRICING_PLANS : PRICING_PLANS;
+  const activeBaseRate = isUni
+    ? ACADEMY_CONFIG.uniBaseMonthlyRate
+    : ACADEMY_CONFIG.baseMonthlyRate;
+
   const [promoInput, setPromoInput] = useState(appliedPromo?.code || '');
   const [promoFocused, setPromoFocused] = useState(false);
   const [promoFeedback, setPromoFeedback] = useState<{
@@ -48,7 +65,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
   const selectedIndex = Math.max(
     0,
-    PRICING_PLANS.findIndex((p) => p.id === selectedPlan.id)
+    activePlans.findIndex((p) => p.id === selectedPlan.id)
   );
 
   const handlePlanChange = (plan: PricingPlan) => {
@@ -69,20 +86,20 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   // Mobile 5-Plan Auto-Carousel: starts at 1 Month -> glides through 3, 4, 6, 12 Months
   // Pauses permanently as soon as user interacts, focuses promo, or opens Enrollment Sheet
   const carousel = useAutoCarousel({
-    itemCount: PRICING_PLANS.length,
+    itemCount: activePlans.length,
     intervalMs: 4500,
     initialIndex: selectedIndex,
     paused: isEnrollmentOpen || promoFocused || Boolean(appliedPromo),
     resumeAfterMs: null,
     onIndexChange: (idx) => {
-      const nextPlan = PRICING_PLANS[idx];
+      const nextPlan = activePlans[idx];
       if (nextPlan && nextPlan.id !== selectedPlan.id) {
         handlePlanChange(nextPlan);
       }
     },
   });
 
-  const breakdown = calculatePlanPricing(selectedPlan, appliedPromo);
+  const breakdown = calculatePlanPricing(selectedPlan, appliedPromo, 1, false, activeBaseRate);
   const nextCohort = getNextCohortInfo();
 
   const handleApplyPromoCode = (rawCode?: string) => {
@@ -141,24 +158,72 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             Simple, Transparent Tuition
           </p>
           <h2 className="text-[1.75rem] sm:text-4xl font-extrabold text-nax-navy leading-[1.12]">
-            Choose Your Young App Builders Plan
+            {isUni
+              ? `Choose Your ${UNI_TRACKS[selectedUniTrack].title} Plan`
+              : 'Choose Your Young App Builders Plan'}
           </h2>
           <p className="text-slate-600 mt-2.5 text-[15px] sm:text-base">
-            Starts at <strong className="font-mono text-nax-navy">₦30,000/month</strong> for 8 live
-            sessions (16 hrs/mo) + 24/7 portal &amp; recordings. Save up to <strong>20%</strong> on
-            longer plans.
+            {isUni ? (
+              <>
+                <strong className="font-mono text-nax-navy">₦40,000/month</strong> with flexible
+                mentor booking on your custom platform — or lock in{' '}
+                <strong className="font-mono text-emerald-700">₦35,000/month</strong> on our 1-Year
+                Program (save ₦60,000).
+              </>
+            ) : (
+              <>
+                Starts at <strong className="font-mono text-nax-navy">₦30,000/month</strong> for 8
+                live sessions (16 hrs/mo) + 24/7 portal &amp; recordings. Save up to{' '}
+                <strong>20%</strong> on longer plans.
+              </>
+            )}
           </p>
-          <div className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 ring-1 ring-emerald-200/80 px-3.5 py-1.5 rounded-full">
-            <Users className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>Enrolling 2+ children? 10% Sibling Discount auto-applies at checkout.</span>
+
+          {/* Audience Switcher in Pricing */}
+          <div className="mt-5 inline-grid grid-cols-2 gap-1 bg-white p-1 rounded-2xl ring-1 ring-slate-900/10 shadow-xs">
+            <button
+              type="button"
+              onClick={() => {
+                onSelectAudience('kids');
+                carousel.scrollToIndex(0, false);
+              }}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                !isUni ? 'bg-blue-600 text-white' : 'text-slate-600 hover:text-nax-navy'
+              }`}
+            >
+              <Users className="w-3.5 h-3.5" />
+              <span>Kids 7–17 (₦30k/mo)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onSelectAudience('uni');
+                carousel.scrollToIndex(0, false);
+              }}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                isUni ? 'bg-nax-navy text-white' : 'text-slate-600 hover:text-nax-navy'
+              }`}
+            >
+              <GraduationCap className="w-3.5 h-3.5" />
+              <span>Uni 18+ (₦40k/mo)</span>
+            </button>
           </div>
+
+          {!isUni && (
+            <div className="mt-3.5 block">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 ring-1 ring-emerald-200/80 px-3.5 py-1.5 rounded-full">
+                <Users className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <span>Enrolling 2+ children? 10% Sibling Discount auto-applies at checkout.</span>
+              </div>
+            </div>
+          )}
         </motion.div>
 
         {/* MOBILE ONLY: Auto-Moving 5-Plan Swipeable Carousel (1 Mo -> 3 Mo -> 4 Mo -> 6 Mo -> 1 Yr) */}
         <div className="lg:hidden mb-6">
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              {selectedPlan.label} ({selectedIndex + 1}/{PRICING_PLANS.length})
+              {selectedPlan.label} ({selectedIndex + 1}/{activePlans.length})
             </span>
             <span className="text-[11px] font-semibold text-blue-600">
               {carousel.isPaused ? 'Swipe plans →' : 'Auto-gliding · Swipe anytime'}
@@ -172,8 +237,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             onPointerDown={carousel.pauseInteraction}
             className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-3"
           >
-            {PRICING_PLANS.map((plan, idx) => {
-              const planCalc = calculatePlanPricing(plan, null);
+            {activePlans.map((plan, idx) => {
+              const planCalc = calculatePlanPricing(plan, null, 1, false, activeBaseRate);
               const isSelected = selectedPlan.id === plan.id;
 
               return (
@@ -239,7 +304,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
           {/* Clickable Indicator Pills */}
           <div className="flex items-center justify-center gap-1.5 mt-2">
-            {PRICING_PLANS.map((plan, idx) => {
+            {activePlans.map((plan, idx) => {
               const active = selectedPlan.id === plan.id;
               return (
                 <button
@@ -261,10 +326,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* DESKTOP ONLY: Full 5-Card Selector (Left 7 Columns) */}
+          {/* DESKTOP ONLY: Full Selector (Left 7 Columns) */}
           <div className="hidden lg:block lg:col-span-7 space-y-3">
-            {PRICING_PLANS.map((plan) => {
-              const planCalc = calculatePlanPricing(plan, null);
+            {activePlans.map((plan) => {
+              const planCalc = calculatePlanPricing(plan, null, 1, false, activeBaseRate);
               const isSelected = selectedPlan.id === plan.id;
 
               return (
@@ -461,7 +526,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 <div className="border-t border-slate-100 pt-4 space-y-2 text-sm">
                   <div className="flex items-center justify-between text-slate-600">
                     <span>
-                      Base ({formatNaira(ACADEMY_CONFIG.baseMonthlyRate)} × {selectedPlan.months}{' '}
+                      Base ({formatNaira(activeBaseRate)} × {selectedPlan.months}{' '}
                       {selectedPlan.months === 1 ? 'mo' : 'mos'})
                     </span>
                     <span className="font-mono tabular-price font-medium text-nax-navy">

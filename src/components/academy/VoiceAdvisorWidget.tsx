@@ -28,6 +28,7 @@ export interface VoiceAgentAction {
   type:
     | 'scroll_to_section'
     | 'select_age_tier'
+    | 'select_uni_track'
     | 'select_plan'
     | 'open_enrollment'
     | 'open_cohort_waitlist'
@@ -48,7 +49,7 @@ interface VoiceAdvisorWidgetProps {
 }
 
 type WidgetMode = 'tour' | 'ai';
-type TourSceneId = 'welcome' | 'age-7-9' | 'age-10-13' | 'age-14-17' | 'schedule' | 'close';
+type TourSceneId = 'welcome' | 'age-7-9' | 'age-10-13' | 'age-14-17' | 'uni-18' | 'schedule' | 'close';
 
 interface TourScene {
   id: TourSceneId;
@@ -74,8 +75,8 @@ function buildTourScenes(): Record<TourSceneId, TourScene> {
     welcome: {
       id: 'welcome',
       stepLabel: 'Step 1 of 4 · Welcome',
-      title: 'Turn Screen Time Into Real Skills',
-      script: `Welcome to NAX Tech Academy by Page Solutions Limited! Instead of your child just watching cartoons or gaming every weekend, imagine them building real websites and apps from age 7 to 17. Tap your child's age button below — Ages 7 to 9, 10 to 13, or 14 to 17 — so I can show you what they will build.`,
+      title: 'Kids (7–17) & University (18+)',
+      script: `Welcome to NAX Tech Academy by Page Solutions Limited! We train kids ages 7 to 17 on Young App Builders, and university students 18 and above in Web Development and Mobile App Development. Tap an age button below — Ages 7 to 9, 10 to 13, 14 to 17, or University 18 Plus — so I can show you the right track!`,
     },
     'age-7-9': {
       id: 'age-7-9',
@@ -100,6 +101,14 @@ function buildTourScenes(): Record<TourSceneId, TourScene> {
       script:
         "Perfect timing! Teens progress through our 10-project Research Lab and 24/7 Typing and Coding Lab to build a Clean Compound Recycling page, an Explore My City Guide, a School Football and Coding Hub with CSS Flexbox, and a custom Capstone project. Now tap 'How does it fit school and NEPA' below, or tap 'Jump straight to Fees and Discounts'.",
       action: { type: 'select_age_tier', target: '14-17' },
+    },
+    'uni-18': {
+      id: 'uni-18',
+      stepLabel: 'Step 2 · University & 18+ Tracks',
+      title: 'Web Dev & Mobile App Dev (18+)',
+      script:
+        "Awesome! For university and 18 plus students, we offer Full-Stack Web Development and Mobile App Development. Your cohort commences the first Friday or Saturday, and you book mentors flexibly on your custom learning platform around lectures. Tuition is 40,000 Naira monthly, or just 35,000 Naira per month on our 1-Year program! Tap 'See 18+ Plans' below or 'Enroll Now' to lock in your spot.",
+      action: { type: 'select_uni_track', target: 'web-dev' },
     },
     schedule: {
       id: 'schedule',
@@ -607,7 +616,7 @@ export const VoiceAdvisorWidget: React.FC<VoiceAdvisorWidgetProps> = ({
                   {tourScene === 'welcome' && (
                     <div className="space-y-2.5">
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Tap Your Child&apos;s Age:
+                        Who Is Enrolling? Tap Below:
                       </p>
                       <div className="grid grid-cols-3 gap-2">
                         {(['7-9', '10-13', '14-17'] as AgeGroupId[]).map((age) => (
@@ -621,6 +630,40 @@ export const VoiceAdvisorWidget: React.FC<VoiceAdvisorWidgetProps> = ({
                           </button>
                         ))}
                       </div>
+                      <button
+                        type="button"
+                        onClick={() => goToScene('uni-18')}
+                        className="w-full rounded-xl bg-nax-navy hover:bg-blue-700 text-white py-3 px-3 text-xs font-extrabold transition-all cursor-pointer shadow-xs"
+                      >
+                        University &amp; 18+ (Web &amp; Mobile App Dev)
+                      </button>
+                    </div>
+                  )}
+
+                  {tourScene === 'uni-18' && (
+                    <div className="space-y-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onExecuteAction({ type: 'select_plan', target: 'uni-12-months' });
+                          handleClose();
+                        }}
+                        className="nax-btn-primary w-full py-3 text-sm"
+                      >
+                        <span>See 18+ Plans (₦35k/mo 1-Year)</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          stopSpeaking();
+                          onExecuteAction({ type: 'open_enrollment', target: 'uni-1-month' });
+                          setIsOpen(false);
+                        }}
+                        className="nax-btn-secondary w-full py-2.5 text-xs"
+                      >
+                        Enroll Now (Polaris Bank / WhatsApp)
+                      </button>
                     </div>
                   )}
 

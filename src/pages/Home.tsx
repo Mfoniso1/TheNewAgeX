@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import {
   AgeGroupId,
+  AudienceMode,
   COHORTS_2027,
   MonthlyCohort,
   PRICING_PLANS,
   PricingPlan,
   PromoCodeRule,
   TrackId,
+  UNI_PRICING_PLANS,
+  UniTrackId,
   YAB_TIERS,
   getActiveCohort,
 } from '@/src/config/academy';
@@ -27,12 +30,21 @@ import {
 } from '@/src/components/academy/VoiceAdvisorWidget';
 
 export const Home = () => {
-  // Interactive Age Tier state
+  // Dual Audience state: Kids & Teens (7-17) | University & 18+
+  const [audience, setAudience] = useState<AudienceMode>('kids');
   const [selectedAge, setSelectedAge] = useState<AgeGroupId>('10-13');
+  const [selectedUniTrack, setSelectedUniTrack] = useState<UniTrackId>('web-dev');
 
-  // Interactive Pricing & Promo state (starts at 1 Month for mobile carousel glide -> 3, 4, 6, 12 Mo)
-  const [selectedPlan, setSelectedPlan] = useState<PricingPlan>(PRICING_PLANS[0]);
+  // Interactive Pricing & Promo state
+  const [kidsPlan, setKidsPlan] = useState<PricingPlan>(PRICING_PLANS[0]);
+  const [uniPlan, setUniPlan] = useState<PricingPlan>(UNI_PRICING_PLANS[0]);
   const [appliedPromo, setAppliedPromo] = useState<PromoCodeRule | null>(null);
+
+  const selectedPlan = audience === 'uni' ? uniPlan : kidsPlan;
+  const setSelectedPlan = (plan: PricingPlan) => {
+    if (audience === 'uni') setUniPlan(plan);
+    else setKidsPlan(plan);
+  };
 
   // Selected 2027 Cohort state
   const [selectedCohort, setSelectedCohort] = useState<MonthlyCohort>(() => getActiveCohort());
@@ -47,7 +59,14 @@ export const Home = () => {
   };
 
   const handleChoosePlanForAge = (age: AgeGroupId) => {
+    setAudience('kids');
     setSelectedAge(age);
+    scrollToSection('#pricing');
+  };
+
+  const handleChoosePlanForUni = (track: UniTrackId) => {
+    setAudience('uni');
+    setSelectedUniTrack(track);
     scrollToSection('#pricing');
   };
 
@@ -76,25 +95,50 @@ export const Home = () => {
       case 'select_age_tier': {
         const age = action.target as AgeGroupId;
         if (age && YAB_TIERS[age]) {
+          setAudience('kids');
           setSelectedAge(age);
           scrollToSection('#programs');
           return `Switched to ${YAB_TIERS[age].name} (${YAB_TIERS[age].ageLabel})`;
         }
         return null;
       }
+      case 'select_uni_track': {
+        const track: UniTrackId = action.target === 'mobile-dev' ? 'mobile-dev' : 'web-dev';
+        setAudience('uni');
+        setSelectedUniTrack(track);
+        scrollToSection('#programs');
+        return `Switched to 18+ ${track === 'mobile-dev' ? 'Mobile App Dev' : 'Web Development'}`;
+      }
       case 'select_plan': {
-        const found = PRICING_PLANS.find((p) => p.id === action.target);
-        if (found) {
-          setSelectedPlan(found);
+        const foundUni = UNI_PRICING_PLANS.find((p) => p.id === action.target);
+        if (foundUni) {
+          setAudience('uni');
+          setUniPlan(foundUni);
           scrollToSection('#pricing');
-          return `Selected ${found.label} Plan`;
+          return `Selected 18+ ${foundUni.label} Plan`;
+        }
+        const foundKids = PRICING_PLANS.find((p) => p.id === action.target);
+        if (foundKids) {
+          setAudience('kids');
+          setKidsPlan(foundKids);
+          scrollToSection('#pricing');
+          return `Selected ${foundKids.label} Plan`;
         }
         return null;
       }
       case 'open_enrollment': {
         if (action.target && action.target !== 'current') {
-          const found = PRICING_PLANS.find((p) => p.id === action.target);
-          if (found) setSelectedPlan(found);
+          const foundUni = UNI_PRICING_PLANS.find((p) => p.id === action.target);
+          if (foundUni) {
+            setAudience('uni');
+            setUniPlan(foundUni);
+          } else {
+            const foundKids = PRICING_PLANS.find((p) => p.id === action.target);
+            if (foundKids) {
+              setAudience('kids');
+              setKidsPlan(foundKids);
+            }
+          }
         }
         setIsEnrollmentOpen(true);
         return 'Opened Enrollment Sheet';
@@ -120,19 +164,28 @@ export const Home = () => {
 
   return (
     <div className="bg-nax-surface pb-16 md:pb-0">
-      {/* 1. Calm, High-Trust Hero + Interactive Young App Builders Workspace Preview */}
-      <HeroSection onChoosePlan={() => scrollToSection('#pricing')} />
+      {/* 1. Dual-Audience Hero + Interactive Workspace Preview */}
+      <HeroSection
+        audience={audience}
+        onSelectAudience={setAudience}
+        onChoosePlan={() => scrollToSection('#pricing')}
+      />
 
-      {/* 2. Unified Interactive Age Explorer (YAB) + Compact Coming-Next Waitlist Strip */}
+      {/* 2. Unified Interactive Program Explorer (7-17 YAB + 18+ Web & Mobile Dev) */}
       <ExploreTracksSection
+        audience={audience}
+        onSelectAudience={setAudience}
         selectedAge={selectedAge}
         onSelectAge={setSelectedAge}
+        selectedUniTrack={selectedUniTrack}
+        onSelectUniTrack={setSelectedUniTrack}
         onChoosePlanForAge={handleChoosePlanForAge}
+        onChoosePlanForUni={handleChoosePlanForUni}
         onOpenWaitlist={handleOpenTrackWaitlist}
       />
 
-      {/* 3. Typical Week Rhythm (Fri / Sat / Mon-Thu) + Built for Nigerian Homes */}
-      <HowItWorksSection />
+      {/* 3. Weekly Rhythm (Kids Fri/Sat OR Uni Flexible Mentor Booking) + Nigerian Home Strip */}
+      <HowItWorksSection audience={audience} />
 
       {/* 4. 2027 Monthly Cohort Calendar (Q1-Q4 + Per-Month Waitlist) */}
       <CohortsCalendarSection
@@ -140,8 +193,11 @@ export const Home = () => {
         onJoinCohortWaitlist={handleOpenCohortWaitlist}
       />
 
-      {/* 5. Instant Mobile Auto-Carousel & Desktop Pricing Calculator */}
+      {/* 5. Dual-Audience Pricing Calculator (Kids ₦30k/mo | Uni 18+ ₦40k/mo, ₦35k/mo 1 Yr) */}
       <PricingSection
+        audience={audience}
+        onSelectAudience={setAudience}
+        selectedUniTrack={selectedUniTrack}
         selectedPlan={selectedPlan}
         onSelectPlan={setSelectedPlan}
         appliedPromo={appliedPromo}
@@ -153,10 +209,10 @@ export const Home = () => {
       {/* 6. CMS-Driven Social Proof (Projects, Testimonials, Instructors) */}
       <SocialProofSection />
 
-      {/* 7. Parent Trust & FAQ */}
+      {/* 7. Parent & Student Trust FAQ */}
       <FaqSection />
 
-      {/* NAX Voice Advisor (OpenRouter + Live Page Navigation) */}
+      {/* NAX Guided Audio Tour + OpenRouter AI Advisor */}
       <VoiceAdvisorWidget onExecuteAction={handleVoiceAction} />
 
       {/* Desktop Floating WhatsApp Button */}
@@ -164,15 +220,19 @@ export const Home = () => {
 
       {/* Mobile Sticky Bottom Action Bar */}
       <MobileStickyBar
+        audience={audience}
         selectedPlan={selectedPlan}
         appliedPromo={appliedPromo}
         onEnroll={() => setIsEnrollmentOpen(true)}
       />
 
-      {/* Parent Enrollment Drawer / Mobile Bottom Sheet */}
+      {/* Smart Enrollment Bottom Sheet (Parent + Sibling for 7-17 | Self-Signup for 18+) */}
       <EnrollmentDrawer
         isOpen={isEnrollmentOpen}
         onClose={() => setIsEnrollmentOpen(false)}
+        audience={audience}
+        selectedUniTrack={selectedUniTrack}
+        onSelectUniTrack={setSelectedUniTrack}
         selectedPlan={selectedPlan}
         onSelectPlan={setSelectedPlan}
         selectedCohort={selectedCohort}

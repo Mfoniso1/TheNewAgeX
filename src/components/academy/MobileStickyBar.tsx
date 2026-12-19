@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle, ArrowRight } from 'lucide-react';
 import {
   ACADEMY_CONFIG,
+  AudienceMode,
   PricingPlan,
   PromoCodeRule,
   calculatePlanPricing,
@@ -10,16 +11,20 @@ import {
 } from '@/src/config/academy';
 
 interface MobileStickyBarProps {
+  audience: AudienceMode;
   selectedPlan: PricingPlan;
   appliedPromo: PromoCodeRule | null;
   onEnroll: () => void;
 }
 
 export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
+  audience,
   selectedPlan,
   appliedPromo,
   onEnroll,
 }) => {
+  const isUni = audience === 'uni';
+  const baseRate = isUni ? ACADEMY_CONFIG.uniBaseMonthlyRate : ACADEMY_CONFIG.baseMonthlyRate;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -31,7 +36,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const breakdown = calculatePlanPricing(selectedPlan, appliedPromo);
+  const breakdown = calculatePlanPricing(selectedPlan, appliedPromo, 1, false, baseRate);
   const whatsappUrl = `https://wa.me/${ACADEMY_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     `Hello ${ACADEMY_CONFIG.parentCompany} / ${ACADEMY_CONFIG.brandName}! I have a quick question about enrolling my child in Young App Builders.`
   )}`;
@@ -49,7 +54,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
           <div className="flex items-center justify-between gap-2.5">
             <div className="min-w-0">
               <p className="text-[11px] font-semibold text-slate-500 truncate">
-                {selectedPlan.label} · YAB
+                {selectedPlan.label} · {isUni ? '18+ / Uni' : 'YAB'}
               </p>
               <p className="text-sm font-extrabold font-mono text-slate-950 leading-tight">
                 {formatNaira(breakdown.effectiveMonthly)}

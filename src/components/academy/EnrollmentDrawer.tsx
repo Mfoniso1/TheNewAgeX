@@ -16,11 +16,15 @@ import {
 import {
   ACADEMY_CONFIG,
   AgeGroupId,
+  AudienceMode,
   COHORTS_2027,
   MonthlyCohort,
   PRICING_PLANS,
   PricingPlan,
   PromoCodeRule,
+  UNI_PRICING_PLANS,
+  UNI_TRACKS,
+  UniTrackId,
   calculatePlanPricing,
   formatNaira,
 } from '@/src/config/academy';
@@ -34,6 +38,9 @@ interface StudentEntry {
 interface EnrollmentDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  audience: AudienceMode;
+  selectedUniTrack: UniTrackId;
+  onSelectUniTrack: (track: UniTrackId) => void;
   selectedPlan: PricingPlan;
   onSelectPlan: (plan: PricingPlan) => void;
   selectedCohort: MonthlyCohort;
@@ -51,6 +58,9 @@ function defaultAgeFromGroup(group: AgeGroupId): string {
 export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
   isOpen,
   onClose,
+  audience,
+  selectedUniTrack,
+  onSelectUniTrack,
   selectedPlan,
   onSelectPlan,
   selectedCohort,
@@ -58,11 +68,21 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
   appliedPromo,
   defaultAgeGroup,
 }) => {
+  const isUni = audience === 'uni';
+  const activePlans = isUni ? UNI_PRICING_PLANS : PRICING_PLANS;
+  const activeBaseRate = isUni
+    ? ACADEMY_CONFIG.uniBaseMonthlyRate
+    : ACADEMY_CONFIG.baseMonthlyRate;
+  const activeProgramName = isUni
+    ? `${UNI_TRACKS[selectedUniTrack].title} (18+ / Uni)`
+    : 'Young App Builders (YAB)';
+
   const nextCohort = selectedCohort;
 
   const [parentName, setParentName] = useState('');
   const [parentWhatsapp, setParentWhatsapp] = useState('');
   const [parentEmail, setParentEmail] = useState('');
+  const [uniInstitution, setUniInstitution] = useState('');
   const [students, setStudents] = useState<StudentEntry[]>([
     { name: '', age: defaultAgeFromGroup(defaultAgeGroup) },
   ]);
@@ -95,8 +115,15 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
     };
   }, [isOpen, defaultAgeGroup, onClose]);
 
-  const breakdown = calculatePlanPricing(selectedPlan, appliedPromo, students.length, true);
-  const hasAutoSiblingDiscount = breakdown.siblingDiscountAmount > 0;
+  const studentCount = isUni ? 1 : students.length;
+  const breakdown = calculatePlanPricing(
+    selectedPlan,
+    appliedPromo,
+    studentCount,
+    !isUni,
+    activeBaseRate
+  );
+  const hasAutoSiblingDiscount = !isUni && breakdown.siblingDiscountAmount > 0;
 
   const addSibling = () => {
     if (students.length >= 4) return;
@@ -113,6 +140,25 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
   };
 
   const buildSummaryText = () => {
+    if (isUni) {
+      return [
+        `Hello ${ACADEMY_CONFIG.parentCompany} / ${ACADEMY_CONFIG.brandName} Admissions!`,
+        `I would like to enroll in ${activeProgramName}:`,
+        ``,
+        `Cohort: ${nextCohort.monthYear} (Starts ${nextCohort.startDateLabel})`,
+        `Schedule: Flexible mentor booking on custom learning platform`,
+        `Student: ${parentName}`,
+        uniInstitution.trim() ? `University / Level: ${uniInstitution.trim()}` : null,
+        `WhatsApp: ${parentWhatsapp}`,
+        `Email: ${parentEmail}`,
+        `Plan: ${selectedPlan.label}${selectedPlan.discountPercent > 0 ? ` (${selectedPlan.discountPercent}% plan discount)` : ''}`,
+        `Promo Code: ${appliedPromo ? appliedPromo.code : 'None'}`,
+        `Total Payable: ${formatNaira(breakdown.finalTotal)} (${formatNaira(breakdown.effectiveMonthly)}/mo)`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+    }
+
     const studentLines = students
       .map((s, idx) => `  ${idx + 1}. ${s.name || 'Student'} (Age ${s.age || 'N/A'})`)
       .join('\n');
@@ -140,18 +186,22 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!parentName.trim() || !parentWhatsapp.trim() || !parentEmail.trim()) return;
-    if (!students[0]?.name.trim()) return;
+    if (!isUni && !students[0]?.name.trim()) return;
 
     setSubmitting(true);
     await academyService.submitEnrollment({
       parent_name: parentName.trim(),
       parent_whatsapp: parentWhatsapp.trim(),
       parent_email: parentEmail.trim(),
-      students,
-      student_count: students.length,
+      students: isUni
+        ? [{ name: parentName.trim(), age: uniInstitution.trim() || '18+ / Uni' }]
+        : students,
+      student_count: studentCount,
       cohort_label: `${nextCohort.monthYear} (${nextCohort.startDateLabel})`,
-      schedule_preference: `${ACADEMY_CONFIG.schedule.liveDays} · ${ACADEMY_CONFIG.schedule.classDuration}`,
-      program_name: 'Young App Builders (YAB)',
+      schedule_preference: isUni
+        ? 'Flexible mentor booking on custom learning platform (commences 1st Fri/Sat)'
+        : `${ACADEMY_CONFIG.schedule.liveDays} · ${ACADEMY_CONFIG.schedule.classDuration}`,
+      program_name: activeProgramName,
       plan_id: selectedPlan.id,
       plan_label: selectedPlan.label,
       months: selectedPlan.months,
@@ -222,10 +272,10 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
             <div className="px-6 py-4 md:py-5 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
-                  Step 4 · Parent Enrollment
+                  {isUni ? '18+ / University Self-Enrollment' : 'Step 4 · Parent Enrollment'}
                 </p>
                 <h2 className="text-xl font-extrabold text-nax-navy">
-                  Enroll in Young App Builders
+                  {isUni ? `Enroll in ${UNI_TRACKS[selectedUniTrack].title}` : 'Enroll in Young App Builders'}
                 </h2>
               </div>
               <button
@@ -243,17 +293,17 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
               {/* Pre-filled Plan Summary + Quick Plan Switcher */}
               <div className="rounded-2xl bg-nax-navy text-white p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2 text-xs text-slate-300">
-                  <span>Coding &amp; App Building (YAB)</span>
+                  <span className="truncate">{activeProgramName}</span>
                   <select
                     aria-label="Change plan duration"
                     value={selectedPlan.id}
                     onChange={(e) => {
-                      const next = PRICING_PLANS.find((p) => p.id === e.target.value);
+                      const next = activePlans.find((p) => p.id === e.target.value);
                       if (next) onSelectPlan(next);
                     }}
-                    className="rounded-lg bg-slate-800 border border-slate-700 text-emerald-400 font-mono font-semibold px-2.5 py-1 text-xs focus:outline-none focus:border-emerald-500 cursor-pointer"
+                    className="rounded-lg bg-slate-800 border border-slate-700 text-emerald-400 font-mono font-semibold px-2.5 py-1 text-xs focus:outline-none focus:border-emerald-500 cursor-pointer shrink-0"
                   >
-                    {PRICING_PLANS.map((p) => (
+                    {activePlans.map((p) => (
                       <option key={p.id} value={p.id}>
                         {p.label} {p.discountPercent > 0 ? `(${p.discountPercent}% off)` : ''}
                       </option>
@@ -264,7 +314,9 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                 <div className="flex items-baseline justify-between gap-2">
                   <div className="space-y-0.5">
                     <p className="text-xs text-slate-400">
-                      {students.length} {students.length === 1 ? 'student' : 'students'}
+                      {isUni
+                        ? `${formatNaira(breakdown.effectiveMonthly)}/mo effective rate`
+                        : `${students.length} ${students.length === 1 ? 'student' : 'students'}`}
                       {appliedPromo ? ` · Promo: ${appliedPromo.code}` : ''}
                     </p>
                     {hasAutoSiblingDiscount && (
@@ -389,18 +441,18 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  {/* Parent Details */}
+                  {/* Contact Name (Parent for 7-17, Student for 18+) */}
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                      Parent / Guardian Full Name *
+                      {isUni ? 'Your Full Name *' : 'Parent / Guardian Full Name *'}
                     </label>
                     <input
                       type="text"
                       required
                       value={parentName}
                       onChange={(e) => setParentName(e.target.value)}
-                      placeholder="e.g. Mrs. Adaobi Okafor"
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                      placeholder={isUni ? 'e.g. Chinedu Okonkwo' : 'e.g. Mrs. Adaobi Okafor'}
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                     />
                   </div>
 
@@ -415,80 +467,110 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                         value={parentWhatsapp}
                         onChange={(e) => setParentWhatsapp(e.target.value)}
                         placeholder="+234 801 234 5678"
-                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                        Parent Email *
+                        {isUni ? 'Your Email *' : 'Parent Email *'}
                       </label>
                       <input
                         type="email"
                         required
                         value={parentEmail}
                         onChange={(e) => setParentEmail(e.target.value)}
-                        placeholder="parent@example.com"
-                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                        placeholder={isUni ? 'you@university.edu.ng' : 'parent@example.com'}
+                        className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                       />
                     </div>
                   </div>
 
-                  {/* Students + Add Sibling (Auto 10% Off) */}
-                  <div className="pt-1">
-                    <div className="flex items-center justify-between mb-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                        Student Details *
-                      </label>
-                      {students.length < 4 && (
-                        <button
-                          type="button"
-                          onClick={addSibling}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                  {isUni ? (
+                    <div className="space-y-3.5 pt-1">
+                      <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                          Selected 18+ Track *
+                        </label>
+                        <select
+                          value={selectedUniTrack}
+                          onChange={(e) => onSelectUniTrack(e.target.value as UniTrackId)}
+                          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-nax-navy focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                         >
-                          <Plus className="w-3.5 h-3.5" />
-                          Add Sibling (Auto 10% Off)
-                        </button>
-                      )}
+                          <option value="web-dev">Full-Stack Web Development (₦40k/mo · ₦35k/mo 1 Yr)</option>
+                          <option value="mobile-dev">Mobile App Development (₦40k/mo · ₦35k/mo 1 Yr)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                          University / Level (Optional)
+                        </label>
+                        <input
+                          type="text"
+                          value={uniInstitution}
+                          onChange={(e) => setUniInstitution(e.target.value)}
+                          placeholder="e.g. UNIPORT · 200 Level / Graduate"
+                          className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        />
+                      </div>
                     </div>
+                  ) : (
+                    /* Students + Add Sibling (Auto 10% Off) */
+                    <div className="pt-1">
+                      <div className="flex items-center justify-between mb-2">
+                        <label className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                          Student Details *
+                        </label>
+                        {students.length < 4 && (
+                          <button
+                            type="button"
+                            onClick={addSibling}
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                            Add Sibling (Auto 10% Off)
+                          </button>
+                        )}
+                      </div>
 
-                    <div className="space-y-2.5">
-                      {students.map((student, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200 p-2.5"
-                        >
-                          <input
-                            type="text"
-                            required
-                            value={student.name}
-                            onChange={(e) => updateStudent(idx, 'name', e.target.value)}
-                            placeholder={`Student ${idx + 1} Name`}
-                            className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none"
-                          />
-                          <input
-                            type="number"
-                            min={7}
-                            max={17}
-                            required
-                            value={student.age}
-                            onChange={(e) => updateStudent(idx, 'age', e.target.value)}
-                            placeholder="Age"
-                            className="w-20 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none"
-                          />
-                          {students.length > 1 && (
-                            <button
-                              type="button"
-                              onClick={() => removeSibling(idx)}
-                              aria-label="Remove sibling"
-                              className="p-2 text-slate-400 hover:text-rose-600 cursor-pointer"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          )}
-                        </div>
-                      ))}
+                      <div className="space-y-2.5">
+                        {students.map((student, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200 p-2.5"
+                          >
+                            <input
+                              type="text"
+                              required
+                              value={student.name}
+                              onChange={(e) => updateStudent(idx, 'name', e.target.value)}
+                              placeholder={`Student ${idx + 1} Name`}
+                              className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
+                            />
+                            <input
+                              type="number"
+                              min={7}
+                              max={17}
+                              required
+                              value={student.age}
+                              onChange={(e) => updateStudent(idx, 'age', e.target.value)}
+                              placeholder="Age"
+                              className="w-20 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
+                            />
+                            {students.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => removeSibling(idx)}
+                                aria-label="Remove sibling"
+                                className="p-2 text-slate-400 hover:text-rose-600 cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            )}
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Preferred Start Cohort Picker */}
                   <div>
@@ -514,11 +596,15 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                   {/* Fixed Cohort & Schedule Note */}
                   <div className="rounded-xl bg-nax-sky/60 border border-blue-200/80 px-3.5 py-3 text-xs text-nax-navy space-y-1">
                     <p className="font-bold">
-                      Live Schedule: {ACADEMY_CONFIG.schedule.liveDays} ({ACADEMY_CONFIG.schedule.classDuration})
+                      {isUni
+                        ? 'Flexible Mentor Booking on Custom Learning Platform'
+                        : `Live Schedule: ${ACADEMY_CONFIG.schedule.liveDays} (${ACADEMY_CONFIG.schedule.classDuration})`}
                     </p>
                     <p className="text-slate-600">
-                      Next Cohort starts <strong>{nextCohort.startDateLabel}</strong>. All sessions
-                      are recorded for easy rewatch.
+                      Cohort commences <strong>{nextCohort.startDateLabel}</strong>.{' '}
+                      {isUni
+                        ? 'Book live mentor sessions anytime around university lectures.'
+                        : 'All sessions are recorded for easy rewatch.'}
                     </p>
                   </div>
 
