@@ -1,5 +1,5 @@
 export type AudienceMode = 'kids' | 'uni';
-export type UniTrackId = 'web-dev' | 'mobile-dev';
+export type UniTrackId = 'web-dev' | 'mobile-dev' | 'web-mobile-bundle';
 export type AgeGroupId = '7-9' | '10-13' | '14-17';
 export type GoalId = 'coding' | 'animation' | 'robotics';
 export type TrackId = 'yab' | 'animation' | 'robotics';
@@ -74,6 +74,7 @@ export const ACADEMY_CONFIG = {
   location: 'Port Harcourt, Nigeria',
   baseMonthlyRate: 30000,
   uniBaseMonthlyRate: 40000,
+  uniBundleBaseMonthlyRate: 80000,
   siblingDiscountPercent: 10,
   currencySymbol: '₦',
   whatsappNumber: '2349162676176',
@@ -460,7 +461,41 @@ export const UNI_TRACKS: Record<UniTrackId, UniTrack> = {
     outcome:
       'Build real installable mobile apps for iOS & Android on a flexible mentor-guided university schedule.',
   },
+  'web-mobile-bundle': {
+    id: 'web-mobile-bundle',
+    title: 'Web + Mobile App Bundle',
+    badge: '1-Year Dual Mastery · Save ₦240,000',
+    tagline: 'Master BOTH Full-Stack Web Development & Mobile App Development in one 1-year program.',
+    description:
+      'Built for ambitious 18+ & university students who want the complete software engineer skillset — ₦60,000/month on our 1-Year Program (₦720,000 total instead of ₦960,000 separately), with flexible mentor booking and portal access activating on your cohort resumption day.',
+    stack: ['HTML5, CSS & TypeScript', 'React & Tailwind Web Apps', 'iOS & Android Mobile Apps', 'APIs, SQL & Supabase', 'Git & Production Launches'],
+    projects: [
+      'Full-stack production web application + admin dashboard',
+      'Cross-platform iOS & Android companion mobile app connected to the same backend',
+      'Complete dual-discipline Web + Mobile engineering portfolio & verified certificate',
+    ],
+    outcome:
+      'Graduate in 12 months capable of shipping both Web and Mobile apps — saving ₦240,000 vs. separate monthly enrollments.',
+  },
 };
+
+export const UNI_BUNDLE_PRICING_PLANS: PricingPlan[] = [
+  {
+    id: 'uni-bundle-12-months',
+    months: 12,
+    label: '1 Year Dual Bundle (12 Mo)',
+    shortLabel: '1 Yr Bundle',
+    discountPercent: 25,
+    badge: '₦60k/mo · Dual Track',
+    highlight: true,
+    positioning: 'Web + Mobile App Dev · ₦60,000/mo (Save ₦240,000)',
+    features: [
+      'BOTH Full-Stack Web Dev & Mobile App Dev included',
+      'Flexible mentor booking on your custom learning platform',
+      'Portal access activates on your cohort resumption day',
+    ],
+  },
+];
 
 export const UNI_PRICING_PLANS: PricingPlan[] = [
   {
@@ -650,6 +685,11 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Is NAX Tech Academy registered and trustworthy?',
     answer:
       'Yes. NAX Tech Academy (The New Age X) is an online learning product built and operated by Page Solutions Ltd (RC 9478749), based in Port Harcourt, Nigeria. All payments go directly to our corporate Polaris Bank account (Page Solutions Ltd).',
+  },
+  {
+    question: 'When does my student portal access start after payment?',
+    answer:
+      'Your seat is locked immediately once your Polaris Bank transfer is confirmed on WhatsApp. Your learning portal login (Young App Builders for ages 7–17 or the custom 18+ platform) is activated on the resumption day of your chosen cohort (first Friday or Saturday of that month).',
   },
   {
     question: 'When are live classes held, and how many hours per week?',

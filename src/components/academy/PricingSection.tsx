@@ -18,6 +18,7 @@ import {
   PROMO_CODES,
   PricingPlan,
   PromoCodeRule,
+  UNI_BUNDLE_PRICING_PLANS,
   UNI_PRICING_PLANS,
   UNI_TRACKS,
   UniTrackId,
@@ -31,6 +32,7 @@ interface PricingSectionProps {
   audience: AudienceMode;
   onSelectAudience: (mode: AudienceMode) => void;
   selectedUniTrack: UniTrackId;
+  onSelectUniTrack: (track: UniTrackId) => void;
   selectedPlan: PricingPlan;
   onSelectPlan: (plan: PricingPlan) => void;
   appliedPromo: PromoCodeRule | null;
@@ -43,6 +45,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   audience,
   onSelectAudience,
   selectedUniTrack,
+  onSelectUniTrack,
   selectedPlan,
   onSelectPlan,
   appliedPromo,
@@ -51,8 +54,15 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   isEnrollmentOpen = false,
 }) => {
   const isUni = audience === 'uni';
-  const activePlans = isUni ? UNI_PRICING_PLANS : PRICING_PLANS;
-  const activeBaseRate = isUni
+  const isUniBundle = isUni && selectedUniTrack === 'web-mobile-bundle';
+  const activePlans = isUniBundle
+    ? UNI_BUNDLE_PRICING_PLANS
+    : isUni
+    ? UNI_PRICING_PLANS
+    : PRICING_PLANS;
+  const activeBaseRate = isUniBundle
+    ? ACADEMY_CONFIG.uniBundleBaseMonthlyRate
+    : isUni
     ? ACADEMY_CONFIG.uniBaseMonthlyRate
     : ACADEMY_CONFIG.baseMonthlyRate;
 
@@ -163,7 +173,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               : 'Choose Your Young App Builders Plan'}
           </h2>
           <p className="text-slate-600 mt-2.5 text-[15px] sm:text-base">
-            {isUni ? (
+            {isUniBundle ? (
+              <>
+                Master <strong className="text-nax-navy">both Web &amp; Mobile App Development</strong>{' '}
+                for <strong className="font-mono text-emerald-700">₦60,000/month</strong> on our
+                1-Year Dual Program (₦720,000 total — save ₦240,000).
+              </>
+            ) : isUni ? (
               <>
                 <strong className="font-mono text-nax-navy">₦40,000/month</strong> with flexible
                 mentor booking on your custom platform — or lock in{' '}
@@ -208,6 +224,37 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               <span>Uni 18+ (₦40k/mo)</span>
             </button>
           </div>
+
+          {isUni && (
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
+              {(
+                [
+                  { id: 'web-dev', label: 'Web Dev (₦40k/mo)' },
+                  { id: 'mobile-dev', label: 'Mobile Dev (₦40k/mo)' },
+                  { id: 'web-mobile-bundle', label: 'Web + Mobile 1-Yr Bundle (₦60k/mo ★)' },
+                ] as { id: UniTrackId; label: string }[]
+              ).map((t) => {
+                const active = selectedUniTrack === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => {
+                      onSelectUniTrack(t.id);
+                      carousel.scrollToIndex(0, false);
+                    }}
+                    className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
+                      active
+                        ? 'bg-amber-100 text-amber-950 ring-1 ring-amber-300'
+                        : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:text-nax-navy'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {!isUni && (
             <div className="mt-3.5 block">
@@ -572,7 +619,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   <span>
                     Corporate transfer to{' '}
                     <strong className="text-nax-navy">{ACADEMY_CONFIG.parentCompany}</strong> ·
-                    Instant WhatsApp confirmation
+                    Portal access opens on your cohort resumption day
                   </span>
                 </div>
               </div>

@@ -105,9 +105,9 @@ function buildTourScenes(): Record<TourSceneId, TourScene> {
     'uni-18': {
       id: 'uni-18',
       stepLabel: 'Step 2 · University & 18+ Tracks',
-      title: 'Web Dev & Mobile App Dev (18+)',
+      title: 'Web Dev, Mobile Dev & Dual Bundle',
       script:
-        "Awesome! For university and 18 plus students, we offer Full-Stack Web Development and Mobile App Development. Your cohort commences the first Friday or Saturday, and you book mentors flexibly on your custom learning platform around lectures. Tuition is 40,000 Naira monthly, or just 35,000 Naira per month on our 1-Year program! Tap 'See 18+ Plans' below or 'Enroll Now' to lock in your spot.",
+        "Awesome! For university and 18 plus students, Web Development or Mobile App Development is 40,000 Naira monthly, or 35,000 Naira monthly on our 1-Year plan. Or take BOTH Web and Mobile together for just 60,000 Naira monthly on our 1-Year Dual Bundle! Your portal access activates on your cohort resumption day, with flexible mentor booking. Tap 'See 18+ Plans' or 'Enroll Now' below.",
       action: { type: 'select_uni_track', target: 'web-dev' },
     },
     schedule: {

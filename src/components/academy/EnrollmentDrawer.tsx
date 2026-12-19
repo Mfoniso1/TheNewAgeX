@@ -22,6 +22,7 @@ import {
   PRICING_PLANS,
   PricingPlan,
   PromoCodeRule,
+  UNI_BUNDLE_PRICING_PLANS,
   UNI_PRICING_PLANS,
   UNI_TRACKS,
   UniTrackId,
@@ -69,8 +70,15 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
   defaultAgeGroup,
 }) => {
   const isUni = audience === 'uni';
-  const activePlans = isUni ? UNI_PRICING_PLANS : PRICING_PLANS;
-  const activeBaseRate = isUni
+  const isUniBundle = isUni && selectedUniTrack === 'web-mobile-bundle';
+  const activePlans = isUniBundle
+    ? UNI_BUNDLE_PRICING_PLANS
+    : isUni
+    ? UNI_PRICING_PLANS
+    : PRICING_PLANS;
+  const activeBaseRate = isUniBundle
+    ? ACADEMY_CONFIG.uniBundleBaseMonthlyRate
+    : isUni
     ? ACADEMY_CONFIG.uniBaseMonthlyRate
     : ACADEMY_CONFIG.baseMonthlyRate;
   const activeProgramName = isUni
@@ -354,7 +362,9 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                         </h3>
                         <p className="text-sm text-slate-600 mt-1">
                           Complete payment via corporate bank transfer below and send your receipt
-                          on WhatsApp for instant Young App Builders portal activation.
+                          on WhatsApp to lock in your seat. Your learning portal access will be
+                          activated on your cohort resumption day (
+                          <strong>{nextCohort.startDateLabel}</strong>).
                         </p>
                       </div>
                     </div>
@@ -498,6 +508,7 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                         >
                           <option value="web-dev">Full-Stack Web Development (₦40k/mo · ₦35k/mo 1 Yr)</option>
                           <option value="mobile-dev">Mobile App Development (₦40k/mo · ₦35k/mo 1 Yr)</option>
+                          <option value="web-mobile-bundle">Web + Mobile App 1-Year Bundle (₦60k/mo = ₦720k)</option>
                         </select>
                       </div>
                       <div>
@@ -601,10 +612,11 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                         : `Live Schedule: ${ACADEMY_CONFIG.schedule.liveDays} (${ACADEMY_CONFIG.schedule.classDuration})`}
                     </p>
                     <p className="text-slate-600">
-                      Cohort commences <strong>{nextCohort.startDateLabel}</strong>.{' '}
+                      Cohort resumes <strong>{nextCohort.startDateLabel}</strong> — your portal
+                      login activates on your cohort resumption day.{' '}
                       {isUni
-                        ? 'Book live mentor sessions anytime around university lectures.'
-                        : 'All sessions are recorded for easy rewatch.'}
+                        ? 'Book live mentor sessions flexibly around university lectures.'
+                        : 'All live classes are 100% recorded.'}
                     </p>
                   </div>
 

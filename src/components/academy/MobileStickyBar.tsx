@@ -6,12 +6,14 @@ import {
   AudienceMode,
   PricingPlan,
   PromoCodeRule,
+  UniTrackId,
   calculatePlanPricing,
   formatNaira,
 } from '@/src/config/academy';
 
 interface MobileStickyBarProps {
   audience: AudienceMode;
+  selectedUniTrack?: UniTrackId;
   selectedPlan: PricingPlan;
   appliedPromo: PromoCodeRule | null;
   onEnroll: () => void;
@@ -19,12 +21,18 @@ interface MobileStickyBarProps {
 
 export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
   audience,
+  selectedUniTrack,
   selectedPlan,
   appliedPromo,
   onEnroll,
 }) => {
   const isUni = audience === 'uni';
-  const baseRate = isUni ? ACADEMY_CONFIG.uniBaseMonthlyRate : ACADEMY_CONFIG.baseMonthlyRate;
+  const isUniBundle = isUni && selectedUniTrack === 'web-mobile-bundle';
+  const baseRate = isUniBundle
+    ? ACADEMY_CONFIG.uniBundleBaseMonthlyRate
+    : isUni
+    ? ACADEMY_CONFIG.uniBaseMonthlyRate
+    : ACADEMY_CONFIG.baseMonthlyRate;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {

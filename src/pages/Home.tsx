@@ -8,6 +8,7 @@ import {
   PricingPlan,
   PromoCodeRule,
   TrackId,
+  UNI_BUNDLE_PRICING_PLANS,
   UNI_PRICING_PLANS,
   UniTrackId,
   YAB_TIERS,
@@ -40,10 +41,18 @@ export const Home = () => {
   const [uniPlan, setUniPlan] = useState<PricingPlan>(UNI_PRICING_PLANS[0]);
   const [appliedPromo, setAppliedPromo] = useState<PromoCodeRule | null>(null);
 
-  const selectedPlan = audience === 'uni' ? uniPlan : kidsPlan;
+  const selectedPlan =
+    audience === 'uni'
+      ? selectedUniTrack === 'web-mobile-bundle'
+        ? UNI_BUNDLE_PRICING_PLANS[0]
+        : uniPlan
+      : kidsPlan;
   const setSelectedPlan = (plan: PricingPlan) => {
-    if (audience === 'uni') setUniPlan(plan);
-    else setKidsPlan(plan);
+    if (audience === 'uni') {
+      if (selectedUniTrack !== 'web-mobile-bundle') setUniPlan(plan);
+    } else {
+      setKidsPlan(plan);
+    }
   };
 
   // Selected 2027 Cohort state
@@ -103,16 +112,34 @@ export const Home = () => {
         return null;
       }
       case 'select_uni_track': {
-        const track: UniTrackId = action.target === 'mobile-dev' ? 'mobile-dev' : 'web-dev';
+        const track: UniTrackId =
+          action.target === 'web-mobile-bundle'
+            ? 'web-mobile-bundle'
+            : action.target === 'mobile-dev'
+            ? 'mobile-dev'
+            : 'web-dev';
         setAudience('uni');
         setSelectedUniTrack(track);
         scrollToSection('#programs');
-        return `Switched to 18+ ${track === 'mobile-dev' ? 'Mobile App Dev' : 'Web Development'}`;
+        return `Switched to 18+ ${
+          track === 'web-mobile-bundle'
+            ? 'Web + Mobile 1-Yr Bundle'
+            : track === 'mobile-dev'
+            ? 'Mobile App Dev'
+            : 'Web Development'
+        }`;
       }
       case 'select_plan': {
+        if (action.target === 'uni-bundle-12-months') {
+          setAudience('uni');
+          setSelectedUniTrack('web-mobile-bundle');
+          scrollToSection('#pricing');
+          return 'Selected Web + Mobile 1-Yr Bundle (₦60k/mo)';
+        }
         const foundUni = UNI_PRICING_PLANS.find((p) => p.id === action.target);
         if (foundUni) {
           setAudience('uni');
+          if (selectedUniTrack === 'web-mobile-bundle') setSelectedUniTrack('web-dev');
           setUniPlan(foundUni);
           scrollToSection('#pricing');
           return `Selected 18+ ${foundUni.label} Plan`;
@@ -193,11 +220,12 @@ export const Home = () => {
         onJoinCohortWaitlist={handleOpenCohortWaitlist}
       />
 
-      {/* 5. Dual-Audience Pricing Calculator (Kids ₦30k/mo | Uni 18+ ₦40k/mo, ₦35k/mo 1 Yr) */}
+      {/* 5. Dual-Audience Pricing Calculator (Kids ₦30k/mo | Uni 18+ ₦40k/mo, ₦35k/mo 1 Yr, ₦60k/mo Dual Bundle) */}
       <PricingSection
         audience={audience}
         onSelectAudience={setAudience}
         selectedUniTrack={selectedUniTrack}
+        onSelectUniTrack={setSelectedUniTrack}
         selectedPlan={selectedPlan}
         onSelectPlan={setSelectedPlan}
         appliedPromo={appliedPromo}
@@ -221,6 +249,7 @@ export const Home = () => {
       {/* Mobile Sticky Bottom Action Bar */}
       <MobileStickyBar
         audience={audience}
+        selectedUniTrack={selectedUniTrack}
         selectedPlan={selectedPlan}
         appliedPromo={appliedPromo}
         onEnroll={() => setIsEnrollmentOpen(true)}
