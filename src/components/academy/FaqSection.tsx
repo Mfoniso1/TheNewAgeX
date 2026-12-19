@@ -1,35 +1,88 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, ShieldCheck, MessageCircle, Phone } from 'lucide-react';
+import {
+  ChevronDown,
+  ShieldCheck,
+  MessageCircle,
+  Phone,
+  Users,
+  GraduationCap,
+} from 'lucide-react';
 import {
   ACADEMY_CONFIG,
+  AudienceMode,
   FAQ_ITEMS,
+  UNI_FAQ_ITEMS,
   getFreeTrialWhatsAppUrl,
 } from '@/src/config/academy';
 
-export const FaqSection: React.FC = () => {
+interface FaqSectionProps {
+  audience: AudienceMode;
+  onSelectAudience: (mode: AudienceMode) => void;
+}
+
+export const FaqSection: React.FC<FaqSectionProps> = ({
+  audience,
+  onSelectAudience,
+}) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const freeTrialUrl = getFreeTrialWhatsAppUrl();
+  const isUni = audience === 'uni';
+  const items = isUni ? UNI_FAQ_ITEMS : FAQ_ITEMS;
+
+  useEffect(() => {
+    setOpenIndex(0);
+  }, [audience]);
+
+  const freeTrialUrl = isUni
+    ? `https://wa.me/${ACADEMY_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+        `Hello ${ACADEMY_CONFIG.parentCompany} / ${ACADEMY_CONFIG.brandName}! I am an 18+ / University student and have a question about Web Development, Mobile App Development, or the 1-Year Dual Bundle.`
+      )}`
+    : getFreeTrialWhatsAppUrl();
 
   return (
     <section id="faq" className="py-14 sm:py-20 bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10 sm:mb-12">
+        <div className="text-center mb-9 sm:mb-11">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-teal-700 bg-teal-50 ring-1 ring-teal-200/80 px-3.5 py-1 rounded-full mb-3">
             <ShieldCheck className="w-3.5 h-3.5" />
-            Parent Trust &amp; FAQ
+            {isUni ? 'University & 18+ FAQ' : 'Parent Trust & FAQ'}
           </span>
           <h2 className="text-[1.75rem] sm:text-4xl font-extrabold text-nax-navy leading-[1.12]">
-            Questions Parents Ask Most
+            {isUni ? 'Questions University Students Ask Most' : 'Questions Parents Ask Most'}
           </h2>
           <p className="text-slate-600 mt-2.5 text-[15px] sm:text-base">
-            Clear answers about registration, schedules, recorded classes, devices, and sibling
-            discounts.
+            {isUni
+              ? 'Clear answers about flexible mentor booking, portal resumption dates, and Web + Mobile pricing.'
+              : 'Clear answers about registration, schedules, recorded classes, devices, and sibling discounts.'}
           </p>
+
+          {/* Audience FAQ Toggle */}
+          <div className="mt-5 inline-grid grid-cols-2 gap-1 bg-nax-surface p-1 rounded-2xl ring-1 ring-slate-900/10">
+            <button
+              type="button"
+              onClick={() => onSelectAudience('kids')}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                !isUni ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 hover:text-nax-navy'
+              }`}
+            >
+              <Users className="w-3.5 h-3.5" />
+              <span>Kids 7–17 FAQ</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectAudience('uni')}
+              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
+                isUni ? 'bg-nax-navy text-white shadow-xs' : 'text-slate-600 hover:text-nax-navy'
+              }`}
+            >
+              <GraduationCap className="w-3.5 h-3.5" />
+              <span>Uni 18+ FAQ</span>
+            </button>
+          </div>
         </div>
 
         <div className="space-y-3">
-          {FAQ_ITEMS.map((item, idx) => {
+          {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
@@ -75,14 +128,16 @@ export const FaqSection: React.FC = () => {
           })}
         </div>
 
-        {/* Bottom Parent Support & Free Trial Callout */}
+        {/* Bottom Support Callout */}
         <div className="mt-10 rounded-[28px] bg-nax-navy text-white p-6 sm:p-8 shadow-[0_18px_50px_rgba(11,31,58,0.16)] flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-amber-400">
-              Want to try before paying?
+              {isUni ? 'Need guidance choosing Web or Mobile?' : 'Want to try before paying?'}
             </p>
             <h3 className="text-lg sm:text-xl font-extrabold text-white mt-1">
-              Book a Free 30-Min Trial / Assessment Class
+              {isUni
+                ? 'Speak With a NAX Tech Mentor on WhatsApp'
+                : 'Book a Free 30-Min Trial / Assessment Class'}
             </h3>
             <p className="text-sm text-slate-300 mt-1">
               Or call us directly on{' '}
@@ -103,7 +158,7 @@ export const FaqSection: React.FC = () => {
               className="nax-btn-whatsapp text-sm w-full sm:w-auto"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Book Free Trial on WhatsApp</span>
+              <span>{isUni ? 'Chat With a Mentor' : 'Book Free Trial on WhatsApp'}</span>
             </a>
             <a
               href={`tel:${ACADEMY_CONFIG.callPhoneDisplay}`}

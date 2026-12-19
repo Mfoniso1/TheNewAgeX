@@ -718,6 +718,39 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+export const UNI_FAQ_ITEMS: FaqItem[] = [
+  {
+    question: 'Is NAX Tech Academy registered and trustworthy?',
+    answer:
+      'Yes. NAX Tech Academy (The New Age X) is operated by Page Solutions Ltd (RC 9478749), based in Port Harcourt, Nigeria. All tuition payments go strictly to our verified corporate Polaris Bank account (Page Solutions Ltd).',
+  },
+  {
+    question: 'How do classes fit around my university lectures, tests, and exams?',
+    answer:
+      'Your cohort commences on the first Friday or Saturday of your chosen month. After kickoff, you book live 1-on-1 and small-group mentor sessions flexibly on your custom learning platform at times that fit your personal lecture and exam timetable.',
+  },
+  {
+    question: 'When does my learning portal access start after payment?',
+    answer:
+      'Once your Polaris Bank transfer is verified on WhatsApp, your seat is locked immediately. Your custom 18+ learning platform login is activated on the resumption day of your chosen cohort (first Friday or Saturday of that month).',
+  },
+  {
+    question: 'What is the pricing difference between single track and the Web + Mobile Dual Bundle?',
+    answer:
+      'Full-Stack Web Development or Mobile App Development individually is ₦40,000/month — or ₦35,000/month (₦420,000 total, saving ₦60,000) on the 1-Year plan. If you want BOTH Web and Mobile together, our 1-Year Dual Bundle is just ₦60,000/month (₦720,000 total — saving ₦240,000 vs. separate monthly plans).',
+  },
+  {
+    question: 'Do I need prior coding experience before joining?',
+    answer:
+      'No prior coding experience is required. Our custom learning platform starts with clear fundamentals and guides you step-by-step with flexible mentor code reviews until you deploy real Web or Mobile apps to your portfolio.',
+  },
+  {
+    question: 'What laptop and internet connection do I need?',
+    answer:
+      'Any working Windows, Mac, or Linux laptop with standard 4G or MiFi internet is enough to code, attend booked mentor sessions, and deploy production projects.',
+  },
+];
+
 export function formatNaira(amount: number): string {
   return `${ACADEMY_CONFIG.currencySymbol}${Math.round(amount).toLocaleString('en-NG')}`;
 }

@@ -12,6 +12,8 @@ import {
   Building2,
   Calendar,
   Sparkles,
+  ArrowRight,
+  ArrowLeft,
 } from 'lucide-react';
 import {
   ACADEMY_CONFIG,
@@ -95,9 +97,10 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
     { name: '', age: defaultAgeFromGroup(defaultAgeGroup) },
   ]);
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [copiedSummary, setCopiedSummary] = useState(false);
+  const [step, setStep] = useState<'details' | 'payment'>('details');
+  const [enrollmentRef, setEnrollmentRef] = useState('');
   const [copiedAccount, setCopiedAccount] = useState(false);
+  const [copiedAmount, setCopiedAmount] = useState(false);
 
   // Body scroll lock & Escape key handler
   useEffect(() => {
@@ -110,7 +113,7 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
     };
     window.addEventListener('keydown', handleKeyDown);
 
-    setSubmitted(false);
+    setStep('details');
     setStudents((prev) =>
       prev.length === 1 && !prev[0].name
         ? [{ name: '', age: defaultAgeFromGroup(defaultAgeGroup) }]
@@ -147,21 +150,20 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
     setStudents(students.map((s, i) => (i === index ? { ...s, [field]: value } : s)));
   };
 
-  const buildSummaryText = () => {
+  const buildProofWhatsAppText = () => {
     if (isUni) {
       return [
         `Hello ${ACADEMY_CONFIG.parentCompany} / ${ACADEMY_CONFIG.brandName} Admissions!`,
-        `I would like to enroll in ${activeProgramName}:`,
+        `I have just completed my bank transfer for ${activeProgramName} and I am attaching my payment proof below:`,
         ``,
-        `Cohort: ${nextCohort.monthYear} (Starts ${nextCohort.startDateLabel})`,
-        `Schedule: Flexible mentor booking on custom learning platform`,
+        `Reference: ${enrollmentRef}`,
+        `Amount Paid: ${formatNaira(breakdown.finalTotal)} (${selectedPlan.label})`,
+        `Cohort: ${nextCohort.monthYear} (Resumes ${nextCohort.startDateLabel})`,
         `Student: ${parentName}`,
         uniInstitution.trim() ? `University / Level: ${uniInstitution.trim()}` : null,
         `WhatsApp: ${parentWhatsapp}`,
         `Email: ${parentEmail}`,
-        `Plan: ${selectedPlan.label}${selectedPlan.discountPercent > 0 ? ` (${selectedPlan.discountPercent}% plan discount)` : ''}`,
         `Promo Code: ${appliedPromo ? appliedPromo.code : 'None'}`,
-        `Total Payable: ${formatNaira(breakdown.finalTotal)} (${formatNaira(breakdown.effectiveMonthly)}/mo)`,
       ]
         .filter(Boolean)
         .join('\n');
@@ -173,29 +175,33 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
 
     return [
       `Hello ${ACADEMY_CONFIG.parentCompany} / ${ACADEMY_CONFIG.brandName} Admissions!`,
-      `I would like to complete enrollment for Young App Builders (YAB):`,
+      `I have just completed my bank transfer for Young App Builders (YAB) and I am attaching my payment proof below:`,
       ``,
-      `Cohort: ${nextCohort.monthYear} (Starts ${nextCohort.startDateLabel})`,
-      `Schedule: ${ACADEMY_CONFIG.schedule.liveDays} (${ACADEMY_CONFIG.schedule.classDuration})`,
+      `Reference: ${enrollmentRef}`,
+      `Amount Paid: ${formatNaira(breakdown.finalTotal)} (${selectedPlan.label}${students.length > 1 ? ` · ${students.length} students` : ''})`,
+      `Cohort: ${nextCohort.monthYear} (Resumes ${nextCohort.startDateLabel})`,
       `Parent: ${parentName}`,
       `WhatsApp: ${parentWhatsapp}`,
       `Email: ${parentEmail}`,
       `Student(s):`,
       studentLines,
-      `Plan: ${selectedPlan.label}${selectedPlan.discountPercent > 0 ? ` (${selectedPlan.discountPercent}% plan discount)` : ''}`,
       hasAutoSiblingDiscount ? `Sibling Discount: 10% Auto-Applied` : null,
       `Promo Code: ${appliedPromo ? appliedPromo.code : 'None'}`,
-      `Total Payable: ${formatNaira(breakdown.finalTotal)}${students.length > 1 ? ` (${students.length} students)` : ''}`,
     ]
       .filter(Boolean)
       .join('\n');
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const buildHelpWhatsAppText = () =>
+    `Hello ${ACADEMY_CONFIG.parentCompany} / ${ACADEMY_CONFIG.brandName} Admissions! I am on the payment page (Ref: ${enrollmentRef}) for ${activeProgramName} (${selectedPlan.label}, ${formatNaira(breakdown.finalTotal)}) and have a quick question before making my transfer.`;
+
+  const handleProceedToPayment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!parentName.trim() || !parentWhatsapp.trim() || !parentEmail.trim()) return;
     if (!isUni && !students[0]?.name.trim()) return;
 
+    const generatedRef = `NAX-${Math.floor(1000 + Math.random() * 9000)}`;
+    setEnrollmentRef(generatedRef);
     setSubmitting(true);
     await academyService.submitEnrollment({
       parent_name: parentName.trim(),
@@ -218,12 +224,8 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
       total_payable: breakdown.finalTotal,
     });
     setSubmitting(false);
-    setSubmitted(true);
-
-    const waUrl = `https://wa.me/${ACADEMY_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-      buildSummaryText()
-    )}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    // Stay in-app and move to Step 2: Payment Page (do NOT redirect to WhatsApp yet!)
+    setStep('payment');
   };
 
   const handleCopyAccount = async () => {
@@ -236,11 +238,11 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
     }
   };
 
-  const handleCopySummary = async () => {
+  const handleCopyAmount = async () => {
     try {
-      await navigator.clipboard.writeText(buildSummaryText());
-      setCopiedSummary(true);
-      setTimeout(() => setCopiedSummary(false), 2000);
+      await navigator.clipboard.writeText(String(Math.round(breakdown.finalTotal)));
+      setCopiedAmount(true);
+      setTimeout(() => setCopiedAmount(false), 2000);
     } catch {
       // Ignore clipboard failure
     }
@@ -280,10 +282,18 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
             <div className="px-6 py-4 md:py-5 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">
-                  {isUni ? '18+ / University Self-Enrollment' : 'Step 4 · Parent Enrollment'}
+                  {step === 'payment'
+                    ? `Step 2 of 2 · Complete Bank Transfer (${enrollmentRef})`
+                    : isUni
+                    ? 'Step 1 of 2 · 18+ Self-Enrollment'
+                    : 'Step 1 of 2 · Parent Enrollment'}
                 </p>
                 <h2 className="text-xl font-extrabold text-nax-navy">
-                  {isUni ? `Enroll in ${UNI_TRACKS[selectedUniTrack].title}` : 'Enroll in Young App Builders'}
+                  {step === 'payment'
+                    ? 'Make Tuition Payment'
+                    : isUni
+                    ? `Enroll in ${UNI_TRACKS[selectedUniTrack].title}`
+                    : 'Enroll in Young App Builders'}
                 </h2>
               </div>
               <button
@@ -351,54 +361,56 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                 </div>
               </div>
 
-              {submitted ? (
+              {step === 'payment' ? (
                 <div className="space-y-4">
-                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 space-y-3">
-                    <div className="flex items-start gap-3">
-                      <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
-                      <div>
-                        <h3 className="text-lg font-extrabold text-slate-950">
-                          Enrollment Submitted!
-                        </h3>
-                        <p className="text-sm text-slate-600 mt-1">
-                          Complete payment via corporate bank transfer below and send your receipt
-                          on WhatsApp to lock in your seat. Your learning portal access will be
-                          activated on your cohort resumption day (
-                          <strong>{nextCohort.startDateLabel}</strong>).
-                        </p>
-                      </div>
+                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <div className="text-xs sm:text-sm text-slate-700">
+                      <p className="font-bold text-nax-navy">
+                        Details saved! Transfer the exact amount below to lock your seat.
+                      </p>
+                      <p className="mt-1">
+                        Your learning portal access activates on your cohort resumption day (
+                        <strong>{nextCohort.startDateLabel}</strong>).
+                      </p>
                     </div>
                   </div>
 
-                  {/* Corporate Bank Transfer Details */}
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600">
-                      <Building2 className="w-4 h-4 text-emerald-600" />
-                      <span>Corporate Bank Transfer Details</span>
+                  {/* Corporate Bank Transfer Card */}
+                  <div className="rounded-2xl border-2 border-blue-200 bg-white p-5 space-y-3 shadow-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-nax-navy">
+                        <Building2 className="w-4 h-4 text-blue-600" />
+                        <span>Corporate Bank Transfer</span>
+                      </div>
+                      <span className="font-mono text-[11px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md">
+                        Ref: {enrollmentRef}
+                      </span>
                     </div>
-                    <div className="space-y-2 text-sm">
+
+                    <div className="space-y-2.5 text-sm pt-1">
                       <div className="flex justify-between">
                         <span className="text-slate-500">Bank Name</span>
-                        <span className="font-bold text-slate-900">
+                        <span className="font-bold text-nax-navy">
                           {ACADEMY_CONFIG.bankTransfer.bankName}
                         </span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-slate-500">Account Name</span>
-                        <span className="font-bold text-slate-900">
+                        <span className="font-bold text-nax-navy">
                           {ACADEMY_CONFIG.bankTransfer.accountName}
                         </span>
                       </div>
                       <div className="flex items-center justify-between pt-1">
                         <span className="text-slate-500">Account Number</span>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-extrabold text-base text-slate-950">
+                          <span className="font-mono font-extrabold text-base text-nax-navy">
                             {ACADEMY_CONFIG.bankTransfer.accountNumber}
                           </span>
                           <button
                             type="button"
                             onClick={handleCopyAccount}
-                            className="inline-flex items-center gap-1 rounded-lg bg-white border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-lg bg-slate-50 border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
                           >
                             {copiedAccount ? (
                               <>
@@ -414,43 +426,73 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                           </button>
                         </div>
                       </div>
-                      <div className="flex justify-between pt-2 border-t border-slate-200">
-                        <span className="text-slate-500">Amount to Transfer</span>
-                        <span className="font-mono font-extrabold text-emerald-700">
-                          {formatNaira(breakdown.finalTotal)}
-                        </span>
+                      <div className="flex items-center justify-between pt-2.5 border-t border-slate-100">
+                        <span className="text-slate-500 font-medium">Exact Amount</span>
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono font-extrabold text-lg text-emerald-700">
+                            {formatNaira(breakdown.finalTotal)}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={handleCopyAmount}
+                            className="inline-flex items-center gap-1 rounded-lg bg-slate-50 border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                          >
+                            {copiedAmount ? (
+                              <>
+                                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                Copied
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3.5 h-3.5" />
+                                Copy
+                              </>
+                            )}
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-2.5">
+                  {/* Step 2 Actions: Send Proof AFTER Paying, or Optional Help Chat */}
+                  <div className="space-y-2.5 pt-1">
                     <a
                       href={`https://wa.me/${ACADEMY_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-                        buildSummaryText()
+                        buildProofWhatsAppText()
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="nax-btn-whatsapp w-full text-sm"
+                      className="nax-btn-whatsapp w-full py-3.5 text-sm sm:text-base"
                     >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>Send Receipt / Confirm on WhatsApp</span>
+                      <MessageCircle className="w-4 h-4 shrink-0" />
+                      <span>I Have Paid — Send Proof on WhatsApp</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
                     </a>
+
+                    <a
+                      href={`https://wa.me/${ACADEMY_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+                        buildHelpWhatsAppText()
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="nax-btn-secondary w-full py-2.5 text-xs sm:text-sm"
+                    >
+                      <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>Need help before paying? Chat on WhatsApp</span>
+                    </a>
+
                     <button
                       type="button"
-                      onClick={handleCopySummary}
-                      className="nax-btn-secondary w-full text-sm"
+                      onClick={() => setStep('details')}
+                      className="w-full inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-nax-navy py-1.5 cursor-pointer"
                     >
-                      {copiedSummary ? (
-                        <Check className="w-4 h-4 text-emerald-600" />
-                      ) : (
-                        <Copy className="w-4 h-4" />
-                      )}
-                      <span>{copiedSummary ? 'Summary Copied!' : 'Copy Enrollment Summary'}</span>
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>Back to edit my details</span>
                     </button>
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleProceedToPayment} className="space-y-4">
                   {/* Contact Name (Parent for 7-17, Student for 18+) */}
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
@@ -620,22 +662,18 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                     </p>
                   </div>
 
-                  {/* Primary Submit CTA */}
+                  {/* Primary Submit CTA -> Step 2 Payment Page (No Premature WhatsApp Redirect!) */}
                   <div className="pt-2">
                     <button
                       type="submit"
                       disabled={submitting}
                       className="nax-btn-primary w-full py-3.5 text-sm sm:text-base"
                     >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>
-                        {submitting
-                          ? 'Preparing Enrollment...'
-                          : 'Confirm & View Bank Transfer / WhatsApp'}
-                      </span>
+                      <span>{submitting ? 'Saving Details...' : 'Proceed to Payment'}</span>
+                      <ArrowRight className="w-4 h-4" />
                     </button>
                     <p className="text-[11px] text-center text-slate-500 mt-2">
-                      Shows {ACADEMY_CONFIG.bankTransfer.bankName} ({ACADEMY_CONFIG.bankTransfer.accountName}) account details &amp; opens WhatsApp confirmation.
+                      Next step shows {ACADEMY_CONFIG.bankTransfer.bankName} ({ACADEMY_CONFIG.bankTransfer.accountName}) transfer details &amp; optional WhatsApp help.
                     </p>
                   </div>
                 </form>

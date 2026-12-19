@@ -237,8 +237,8 @@ export const Home = () => {
       {/* 6. CMS-Driven Social Proof (Projects, Testimonials, Instructors) */}
       <SocialProofSection />
 
-      {/* 7. Parent & Student Trust FAQ */}
-      <FaqSection />
+      {/* 7. Audience-Aware Parent & University Trust FAQ */}
+      <FaqSection audience={audience} onSelectAudience={setAudience} />
 
       {/* NAX Guided Audio Tour + OpenRouter AI Advisor */}
       <VoiceAdvisorWidget onExecuteAction={handleVoiceAction} />
