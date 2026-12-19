@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   AgeGroupId,
   AudienceMode,
@@ -30,10 +30,30 @@ import {
   VoiceAdvisorWidget,
   VoiceAgentAction,
 } from '@/src/components/academy/VoiceAdvisorWidget';
+import { AudienceGateModal } from '@/src/components/academy/AudienceGateModal';
+
+function getInitialTrackFromUrl(): AudienceMode | null {
+  if (typeof window === 'undefined') return null;
+  const param = new URLSearchParams(window.location.search).get('track')?.toLowerCase();
+  if (param === 'uni' || param === '18plus' || param === 'adults' || param === 'adult') {
+    return 'uni';
+  }
+  if (param === 'kids' || param === 'teens' || param === 'yab') {
+    return 'kids';
+  }
+  return null;
+}
 
 export const Home = () => {
-  // Dual Audience state: Kids & Teens (7-17) | University & 18+
-  const [audience, setAudience] = useState<AudienceMode>('kids');
+  const urlTrack = getInitialTrackFromUrl();
+
+  // Dual Audience state: Kids & Teens (7-17) | University & Adults (18+)
+  const [audience, setAudience] = useState<AudienceMode>(urlTrack || 'kids');
+  const [showAudienceGate, setShowAudienceGate] = useState<boolean>(() => {
+    if (urlTrack) return false;
+    if (typeof window === 'undefined') return false;
+    return window.sessionStorage.getItem('nax_audience_chosen') !== '1';
+  });
   const [selectedAge, setSelectedAge] = useState<AgeGroupId>('10-13');
   const [selectedUniTrack, setSelectedUniTrack] = useState<UniTrackId>('web-dev');
 
@@ -66,6 +86,26 @@ export const Home = () => {
   // Enrollment Drawer & Waitlist Modal state
   const [isEnrollmentOpen, setIsEnrollmentOpen] = useState(false);
   const [waitlistTarget, setWaitlistTarget] = useState<WaitlistTarget | null>(null);
+
+  const handleAudienceChoice = (mode: AudienceMode) => {
+    setAudience(mode);
+    setShowAudienceGate(false);
+    try {
+      window.sessionStorage.setItem('nax_audience_chosen', '1');
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  useEffect(() => {
+    if (urlTrack) {
+      try {
+        window.sessionStorage.setItem('nax_audience_chosen', '1');
+      } catch {
+        // Ignore
+      }
+    }
+  }, [urlTrack]);
 
   const scrollToSection = (selector: string) => {
     const el = document.querySelector(selector);
@@ -260,7 +300,13 @@ export const Home = () => {
       <FaqSection audience={audience} onSelectAudience={setAudience} />
 
       {/* NAX Guided Audio Tour + OpenRouter AI Advisor */}
-      <VoiceAdvisorWidget onExecuteAction={handleVoiceAction} />
+      <VoiceAdvisorWidget
+        onExecuteAction={handleVoiceAction}
+        suppressInvite={showAudienceGate}
+      />
+
+      {/* 1-Tap First-Visit Welcome Chooser (Kids 7-17 vs University & Adults 18+) */}
+      <AudienceGateModal isOpen={showAudienceGate} onSelect={handleAudienceChoice} />
 
       {/* Desktop Floating WhatsApp Button */}
       <FloatingWhatsAppButton />

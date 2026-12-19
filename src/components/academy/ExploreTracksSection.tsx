@@ -82,17 +82,17 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
           <div className="max-w-2xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-teal-700 mb-2">
               {isUni
-                ? 'Enrolling Now · University & 18+ Career Tracks'
+                ? 'Enrolling Now · University & Adults (18+) · Flexible Schedule'
                 : 'Enrolling Now · Young App Builders (Ages 7–17)'}
             </p>
             <h2 className="text-[1.75rem] sm:text-4xl font-extrabold text-nax-navy leading-[1.12]">
               {isUni
-                ? 'Choose Your 18+ Engineering Track'
+                ? 'Choose Your 18+ Career Track'
                 : "Tap Your Child's Age to See What They Will Build"}
             </h2>
             <p className="text-slate-600 mt-2.5 text-[15px] sm:text-base">
               {isUni
-                ? 'Commence on the first Friday or Saturday of your cohort, then book flexible mentor sessions on your custom learning platform around university lectures.'
+                ? 'Commence on the first Friday or Saturday of your cohort, then book flexible mentor sessions on your custom learning platform around work, lectures, or NYSC.'
                 : 'Every student learns in an age-matched group so younger kids stay excited and teens are genuinely challenged.'}
             </p>
           </div>
@@ -116,7 +116,7 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
               }`}
             >
               <GraduationCap className="w-3.5 h-3.5" />
-              <span>18+ / Uni</span>
+              <span>18+ Uni &amp; Adults</span>
             </button>
           </div>
         </motion.div>
@@ -251,7 +251,7 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                   <div className="lg:col-span-5 rounded-2xl bg-nax-surface ring-1 ring-slate-900/5 p-5 sm:p-6 space-y-5">
                     <div>
                       <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500 mb-3">
-                        Built Around University Life
+                        Built Around Work, Lectures &amp; NYSC
                       </p>
                       <ul className="space-y-2.5 text-sm text-slate-700">
                         <li className="flex items-start gap-2.5">

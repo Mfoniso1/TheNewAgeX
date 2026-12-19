@@ -46,6 +46,7 @@ interface MessageItem {
 
 interface VoiceAdvisorWidgetProps {
   onExecuteAction: (action: VoiceAgentAction) => string | null;
+  suppressInvite?: boolean;
 }
 
 type WidgetMode = 'tour' | 'ai';
@@ -130,6 +131,7 @@ function buildTourScenes(): Record<TourSceneId, TourScene> {
 
 export const VoiceAdvisorWidget: React.FC<VoiceAdvisorWidgetProps> = ({
   onExecuteAction,
+  suppressInvite = false,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [showInviteBanner, setShowInviteBanner] = useState(false);
@@ -155,16 +157,16 @@ export const VoiceAdvisorWidget: React.FC<VoiceAdvisorWidgetProps> = ({
     typeof window !== 'undefined' &&
     Boolean((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
 
-  // Show intriguing 60-second audio tour invite 1.8s after visitor lands (once per session)
+  // Show intriguing 60-second audio tour invite 1.8s after Welcome Chooser is dismissed
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (suppressInvite || typeof window === 'undefined') return;
     if (window.sessionStorage.getItem('nax_tour_invite_dismissed') === '1') return;
 
     const timer = window.setTimeout(() => {
       setShowInviteBanner(true);
     }, 1800);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [suppressInvite]);
 
   const dismissInvite = () => {
     setShowInviteBanner(false);

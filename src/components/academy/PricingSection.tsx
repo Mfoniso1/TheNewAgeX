@@ -234,7 +234,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               }`}
             >
               <GraduationCap className="w-3.5 h-3.5" />
-              <span>Uni 18+ (₦40k/mo)</span>
+              <span>18+ Uni &amp; Adults</span>
             </button>
           </div>
 

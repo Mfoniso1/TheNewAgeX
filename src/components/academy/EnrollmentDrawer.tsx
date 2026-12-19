@@ -562,13 +562,13 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                       </div>
                       <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                          University / Level (Optional)
+                          University / Occupation (Optional)
                         </label>
                         <input
                           type="text"
                           value={uniInstitution}
                           onChange={(e) => setUniInstitution(e.target.value)}
-                          placeholder="e.g. UNIPORT · 200 Level / Graduate"
+                          placeholder="e.g. UNIPORT 200L, NYSC, or Working Adult"
                           className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                         />
                       </div>
@@ -664,7 +664,7 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                       Cohort resumes <strong>{nextCohort.startDateLabel}</strong> — your portal
                       login activates on your cohort resumption day.{' '}
                       {isUni
-                        ? 'Book live mentor sessions flexibly around university lectures.'
+                        ? 'Book live mentor sessions flexibly around work, lectures & NYSC.'
                         : 'All live classes are 100% recorded.'}
                     </p>
                   </div>

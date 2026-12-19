@@ -200,7 +200,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 />
               )}
               <GraduationCap className="w-3.5 h-3.5 shrink-0" />
-              <span>University &amp; 18+</span>
+              <span>Uni &amp; Adults (18+)</span>
             </button>
           </div>
 
@@ -246,10 +246,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <>
                   Hands-on <strong className="text-nax-navy">Web Development</strong>,{' '}
                   <strong className="text-nax-navy">Mobile App Development</strong> &amp;{' '}
-                  <strong className="text-nax-navy">Video Animation</strong> for 18+ &amp;
-                  university students — commence first Friday/Saturday, then{' '}
+                  <strong className="text-nax-navy">Video Animation</strong> for university
+                  students, NYSC &amp; working adults — commence first Friday/Saturday, then{' '}
                   <strong>book mentors flexibly</strong> on your custom learning platform around
-                  lectures &amp; exams.
+                  work, lectures &amp; exams.
                 </>
               ) : (
                 <>

@@ -90,9 +90,9 @@ const uniWeeklyRhythm = [
   {
     day: 'Flexible Booking',
     duration: 'Custom Learning Platform',
-    title: 'Book Mentors Around Lectures',
+    title: 'Book Mentors Around Work & Lectures',
     description:
-      'Book live 1-on-1 or small-group mentor sessions directly on your custom platform at times that fit your university timetable and exams.',
+      'Book live 1-on-1 or small-group mentor sessions directly on your custom platform at times that fit your university timetable, job, or NYSC schedule.',
     icon: Code2,
     badgeClass: 'bg-blue-100 text-blue-800',
     tint: 'from-blue-50/70 to-white',
@@ -136,15 +136,15 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ audience }
             </p>
             <h2 className="text-[1.75rem] sm:text-4xl font-extrabold text-nax-navy leading-[1.12]">
               {isUni
-                ? 'Flexible Mentor Booking Built Around University Life'
+                ? 'Flexible Mentor Booking Built Around Work & Lectures'
                 : 'Fits Around School, Homework & Family Time'}
             </h2>
             <p className="text-slate-600 mt-2.5 text-[15px] sm:text-base">
               {isUni ? (
                 <>
                   Commence on the <strong>first Friday or Saturday</strong> of your cohort, then
-                  book mentors flexibly on your custom learning platform around lectures &amp;
-                  exams.
+                  book mentors flexibly on your custom learning platform around work, lectures,
+                  NYSC &amp; exams.
                 </>
               ) : (
                 <>

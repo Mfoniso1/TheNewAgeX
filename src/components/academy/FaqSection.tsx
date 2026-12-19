@@ -45,10 +45,10 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
         <div className="text-center mb-9 sm:mb-11">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-teal-700 bg-teal-50 ring-1 ring-teal-200/80 px-3.5 py-1 rounded-full mb-3">
             <ShieldCheck className="w-3.5 h-3.5" />
-            {isUni ? 'University & 18+ FAQ' : 'Parent Trust & FAQ'}
+            {isUni ? 'University & Adults (18+) FAQ' : 'Parent Trust & FAQ'}
           </span>
           <h2 className="text-[1.75rem] sm:text-4xl font-extrabold text-nax-navy leading-[1.12]">
-            {isUni ? 'Questions University Students Ask Most' : 'Questions Parents Ask Most'}
+            {isUni ? 'Questions 18+ Students & Adults Ask Most' : 'Questions Parents Ask Most'}
           </h2>
           <p className="text-slate-600 mt-2.5 text-[15px] sm:text-base">
             {isUni
@@ -76,7 +76,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
               }`}
             >
               <GraduationCap className="w-3.5 h-3.5" />
-              <span>Uni 18+ FAQ</span>
+              <span>18+ Adults FAQ</span>
             </button>
           </div>
         </div>

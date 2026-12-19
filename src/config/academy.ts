@@ -800,9 +800,9 @@ export const UNI_FAQ_ITEMS: FaqItem[] = [
       'Yes. NAX Tech Academy (The New Age X) is operated by Page Solutions Ltd (RC 9478749), based in Port Harcourt, Nigeria. All tuition payments go strictly to our verified corporate Polaris Bank account (Page Solutions Ltd).',
   },
   {
-    question: 'How do classes fit around my university lectures, tests, and exams?',
+    question: 'How do classes fit around my job, university lectures, NYSC, or exams?',
     answer:
-      'Your cohort commences on the first Friday or Saturday of your chosen month. After kickoff, you book live 1-on-1 and small-group mentor sessions flexibly on your custom learning platform at times that fit your personal lecture and exam timetable.',
+      'Your cohort commences on the first Friday or Saturday of your chosen month. After kickoff, you book live 1-on-1 and small-group mentor sessions flexibly on your custom learning platform at times that fit your work hours, university lectures, NYSC, or exam timetable.',
   },
   {
     question: 'When does my learning portal access start after payment?',
