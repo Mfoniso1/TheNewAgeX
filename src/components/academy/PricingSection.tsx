@@ -18,6 +18,7 @@ import {
   PROMO_CODES,
   PricingPlan,
   PromoCodeRule,
+  UNI_ANIMATION_PRICING_PLANS,
   UNI_BUNDLE_PRICING_PLANS,
   UNI_PRICING_PLANS,
   UNI_TRACKS,
@@ -55,13 +56,18 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 }) => {
   const isUni = audience === 'uni';
   const isUniBundle = isUni && selectedUniTrack === 'web-mobile-bundle';
+  const isUniAnim = isUni && selectedUniTrack === 'video-animation';
   const activePlans = isUniBundle
     ? UNI_BUNDLE_PRICING_PLANS
+    : isUniAnim
+    ? UNI_ANIMATION_PRICING_PLANS
     : isUni
     ? UNI_PRICING_PLANS
     : PRICING_PLANS;
   const activeBaseRate = isUniBundle
     ? ACADEMY_CONFIG.uniBundleBaseMonthlyRate
+    : isUniAnim
+    ? ACADEMY_CONFIG.uniAnimationBaseMonthlyRate
     : isUni
     ? ACADEMY_CONFIG.uniBaseMonthlyRate
     : ACADEMY_CONFIG.baseMonthlyRate;
@@ -179,6 +185,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 for <strong className="font-mono text-emerald-700">₦60,000/month</strong> on our
                 1-Year Dual Program (₦720,000 total — save ₦240,000).
               </>
+            ) : isUniAnim ? (
+              <>
+                <strong className="font-mono text-nax-navy">₦30,000/month</strong> for 2D &amp; 3D
+                Video Animation with flexible mentor booking — or lock in{' '}
+                <strong className="font-mono text-emerald-700">₦25,000/month</strong> on our 1-Year
+                Program (₦300,000 total — save ₦60,000).
+              </>
             ) : isUni ? (
               <>
                 <strong className="font-mono text-nax-navy">₦40,000/month</strong> with flexible
@@ -231,6 +244,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 [
                   { id: 'web-dev', label: 'Web Dev (₦40k/mo)' },
                   { id: 'mobile-dev', label: 'Mobile Dev (₦40k/mo)' },
+                  { id: 'video-animation', label: 'Video Animation (₦30k/mo)' },
                   { id: 'web-mobile-bundle', label: 'Web + Mobile 1-Yr Bundle (₦60k/mo ★)' },
                 ] as { id: UniTrackId; label: string }[]
               ).map((t) => {
@@ -324,7 +338,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
                     {plan.discountPercent > 0 && (
                       <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 ring-1 ring-emerald-200 px-2.5 py-0.5 rounded-full shrink-0">
-                        -{plan.discountPercent}%
+                        -{Math.round(plan.discountPercent)}%
                       </span>
                     )}
                   </div>
@@ -420,7 +434,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                           )}
                           {plan.discountPercent > 0 && (
                             <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 ring-1 ring-emerald-200 px-2 py-0.5 rounded-full">
-                              {plan.discountPercent}% Off
+                              {Math.round(plan.discountPercent)}% Off
                             </span>
                           )}
                         </div>
@@ -583,7 +597,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
                   {breakdown.planDiscountAmount > 0 && (
                     <div className="flex items-center justify-between text-emerald-700">
-                      <span>Plan Discount ({selectedPlan.discountPercent}% off)</span>
+                      <span>Plan Discount ({Math.round(selectedPlan.discountPercent)}% off)</span>
                       <span className="font-mono tabular-price font-semibold">
                         −{formatNaira(breakdown.planDiscountAmount)}
                       </span>

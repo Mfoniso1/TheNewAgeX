@@ -1,5 +1,5 @@
 export type AudienceMode = 'kids' | 'uni';
-export type UniTrackId = 'web-dev' | 'mobile-dev' | 'web-mobile-bundle';
+export type UniTrackId = 'web-dev' | 'mobile-dev' | 'video-animation' | 'web-mobile-bundle';
 export type AgeGroupId = '7-9' | '10-13' | '14-17';
 export type GoalId = 'coding' | 'animation' | 'robotics';
 export type TrackId = 'yab' | 'animation' | 'robotics';
@@ -74,6 +74,7 @@ export const ACADEMY_CONFIG = {
   location: 'Port Harcourt, Nigeria',
   baseMonthlyRate: 30000,
   uniBaseMonthlyRate: 40000,
+  uniAnimationBaseMonthlyRate: 30000,
   uniBundleBaseMonthlyRate: 80000,
   siblingDiscountPercent: 10,
   currencySymbol: '₦',
@@ -461,6 +462,22 @@ export const UNI_TRACKS: Record<UniTrackId, UniTrack> = {
     outcome:
       'Build real installable mobile apps for iOS & Android on a flexible mentor-guided university schedule.',
   },
+  'video-animation': {
+    id: 'video-animation',
+    title: 'Video Animation & Motion',
+    badge: 'Enrolling Now · 18+ & University',
+    tagline: 'Create client-ready 2D/3D animations, brand promos, and motion graphics.',
+    description:
+      'Designed for university students, content creators, and aspiring freelancers — commence on the first Friday or Saturday of your cohort, then book mentors flexibly on your custom learning platform to build a monetizable animation showreel.',
+    stack: ['2D & 3D Animation', 'Motion Graphics', 'Character Design & Storyboarding', 'Brand Explainer Videos', 'Sound & Social Export'],
+    projects: [
+      'Animated brand commercial & social media promo ready for paying clients',
+      '2D character storytelling & explainer video from storyboard to final render',
+      'Complete 2D/3D motion graphics showreel for freelance gigs, agencies & YouTube',
+    ],
+    outcome:
+      'Master in-demand video animation on a flexible university schedule — at ₦30,000/mo (or ₦25,000/mo on the 1-Year plan).',
+  },
   'web-mobile-bundle': {
     id: 'web-mobile-bundle',
     title: 'Web + Mobile App Bundle',
@@ -478,6 +495,64 @@ export const UNI_TRACKS: Record<UniTrackId, UniTrack> = {
       'Graduate in 12 months capable of shipping both Web and Mobile apps — saving ₦240,000 vs. separate monthly enrollments.',
   },
 };
+
+export const UNI_ANIMATION_PRICING_PLANS: PricingPlan[] = [
+  {
+    id: 'uni-anim-1-month',
+    months: 1,
+    label: '1 Month',
+    shortLabel: '1 Mo',
+    discountPercent: 0,
+    positioning: 'Starter / Flexible Monthly Access',
+    features: [
+      'Custom 18+ animation learning platform (24/7)',
+      'Flexible mentor booking around university lectures',
+      'Portal access activates on your cohort resumption day',
+    ],
+  },
+  {
+    id: 'uni-anim-3-months',
+    months: 3,
+    label: '3 Months',
+    shortLabel: '3 Mo',
+    discountPercent: 5,
+    positioning: 'Save 5% (₦4,500 off) · First Client Promo',
+    features: [
+      '2D animation, storyboarding & motion graphics core',
+      'Flexible 1-on-1 & group mentor reviews',
+      'First client-ready animated commercial project',
+    ],
+  },
+  {
+    id: 'uni-anim-6-months',
+    months: 6,
+    label: '6 Months',
+    shortLabel: '6 Mo',
+    discountPercent: 8,
+    badge: 'Most Popular',
+    highlight: true,
+    positioning: 'Save 8% (₦14,400 off) · Freelance Ready',
+    features: [
+      '2D + 3D animation & brand explainer portfolio',
+      'Flexible mentor feedback & rendering guidance',
+      'Verified completion certificate & showreel polish',
+    ],
+  },
+  {
+    id: 'uni-anim-12-months',
+    months: 12,
+    label: '1 Year (12 Mo)',
+    shortLabel: '12 Mo',
+    discountPercent: 16.6667,
+    badge: 'Best Value · ₦25k/mo',
+    positioning: '₦25,000/mo · Save ₦60,000 (1-Year Plan)',
+    features: [
+      'Full 1-Year 2D & 3D Video Animation Mastery',
+      'Locked-in ₦25,000/mo rate (₦300,000 total — save ₦60k)',
+      'Flexible mentor booking + studio-grade showreel',
+    ],
+  },
+];
 
 export const UNI_BUNDLE_PRICING_PLANS: PricingPlan[] = [
   {
@@ -735,9 +810,9 @@ export const UNI_FAQ_ITEMS: FaqItem[] = [
       'Once your Polaris Bank transfer is verified on WhatsApp, your seat is locked immediately. Your custom 18+ learning platform login is activated on the resumption day of your chosen cohort (first Friday or Saturday of that month).',
   },
   {
-    question: 'What is the pricing difference between single track and the Web + Mobile Dual Bundle?',
+    question: 'What are the tuition rates for 18+ Web Dev, Mobile Dev, Video Animation, and the Dual Bundle?',
     answer:
-      'Full-Stack Web Development or Mobile App Development individually is ₦40,000/month — or ₦35,000/month (₦420,000 total, saving ₦60,000) on the 1-Year plan. If you want BOTH Web and Mobile together, our 1-Year Dual Bundle is just ₦60,000/month (₦720,000 total — saving ₦240,000 vs. separate monthly plans).',
+      'Video Animation & Motion is ₦30,000/month — or ₦25,000/month (₦300,000 total, saving ₦60,000) on the 1-Year plan. Full-Stack Web Development or Mobile App Development individually is ₦40,000/month — or ₦35,000/month (₦420,000 total) on the 1-Year plan. Taking BOTH Web and Mobile together on our 1-Year Dual Bundle is ₦60,000/month (₦720,000 total, saving ₦240,000).',
   },
   {
     question: 'Do I need prior coding experience before joining?',

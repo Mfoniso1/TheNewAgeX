@@ -105,9 +105,9 @@ function buildTourScenes(): Record<TourSceneId, TourScene> {
     'uni-18': {
       id: 'uni-18',
       stepLabel: 'Step 2 · University & 18+ Tracks',
-      title: 'Web Dev, Mobile Dev & Dual Bundle',
+      title: 'Web, Mobile, Video Animation & Dual Bundle',
       script:
-        "Awesome! For university and 18 plus students, Web Development or Mobile App Development is 40,000 Naira monthly, or 35,000 Naira monthly on our 1-Year plan. Or take BOTH Web and Mobile together for just 60,000 Naira monthly on our 1-Year Dual Bundle! Your portal access activates on your cohort resumption day, with flexible mentor booking. Tap 'See 18+ Plans' or 'Enroll Now' below.",
+        "Awesome! For university and 18 plus students, Video Animation is 30,000 Naira monthly or 25,000 Naira monthly on our 1-Year plan. Web or Mobile App Development is 40,000 Naira monthly, 35,000 Naira on our 1-Year plan, or take BOTH Web and Mobile together for 60,000 Naira monthly on our 1-Year Dual Bundle! Portal access activates on your cohort resumption day with flexible mentor booking. Tap 'See 18+ Plans' or 'Enroll Now' below.",
       action: { type: 'select_uni_track', target: 'web-dev' },
     },
     schedule: {

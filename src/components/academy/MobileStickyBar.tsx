@@ -28,8 +28,11 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
 }) => {
   const isUni = audience === 'uni';
   const isUniBundle = isUni && selectedUniTrack === 'web-mobile-bundle';
+  const isUniAnim = isUni && selectedUniTrack === 'video-animation';
   const baseRate = isUniBundle
     ? ACADEMY_CONFIG.uniBundleBaseMonthlyRate
+    : isUniAnim
+    ? ACADEMY_CONFIG.uniAnimationBaseMonthlyRate
     : isUni
     ? ACADEMY_CONFIG.uniBaseMonthlyRate
     : ACADEMY_CONFIG.baseMonthlyRate;

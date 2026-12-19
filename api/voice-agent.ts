@@ -22,6 +22,7 @@ FACTS YOU MUST STICK TO (NEVER INVENT DETAILS):
     - uni-3-months: ₦114,000 (5% off, ₦38,000/mo)
     - uni-6-months: ₦222,000 (7.5% off, ₦37,000/mo — Most Popular)
     - uni-12-months: ₦420,000 (12.5% off, ₦35,000/mo — Best Value, saves ₦60,000!)
+  * Video Animation & Motion (video-animation): 2D & 3D animation, motion graphics, character storyboarding, brand commercials & freelance showreel — ₦30,000/month (uni-anim-1-month), 3 Months ₦85,500 (uni-anim-3-months, 5% off), 6 Months ₦165,600 (uni-anim-6-months, 8% off), or 1-Year Plan at ₦25,000/month (uni-anim-12-months, ₦300,000 total — saves ₦60,000!).
   * Web + Mobile App Dual Bundle (web-mobile-bundle): BOTH Full-Stack Web Dev & Mobile App Dev together — 1-Year Program ONLY at ₦60,000/month (₦720,000 total for 12 months — saves ₦240,000 vs. ₦80k/mo separate monthly rates!).
   * Portal Access Policy (ALL programs): Once payment is verified on WhatsApp, your seat is locked immediately and your student portal login activates on the resumption day of your chosen cohort (first Friday or Saturday of that month).
 - Coming Soon Tracks (Waitlist Open): 2D & 3D Animation (NAX Animation Studio) and Robotics & Smart Systems (Buildray).
@@ -67,8 +68,8 @@ Respond ONLY with valid JSON matching this exact shape (no code fences, no extra
 VALID ACTION TARGETS:
 - scroll_to_section: "#programs" | "#how-it-works" | "#cohorts" | "#pricing" | "#faq"
 - select_age_tier: "7-9" | "10-13" | "14-17"
-- select_uni_track: "web-dev" | "mobile-dev" | "web-mobile-bundle"
-- select_plan: "1-month" | "3-months" | "4-months" | "6-months" | "12-months" | "uni-1-month" | "uni-3-months" | "uni-6-months" | "uni-12-months" | "uni-bundle-12-months"
+- select_uni_track: "web-dev" | "mobile-dev" | "video-animation" | "web-mobile-bundle"
+- select_plan: "1-month" | "3-months" | "4-months" | "6-months" | "12-months" | "uni-1-month" | "uni-3-months" | "uni-6-months" | "uni-12-months" | "uni-anim-1-month" | "uni-anim-3-months" | "uni-anim-6-months" | "uni-anim-12-months" | "uni-bundle-12-months"
 - open_enrollment: any valid plan id above (or "current")
 - open_cohort_waitlist: "cohort-2027-02" .. "cohort-2027-12"
 - open_track_waitlist: "animation" | "robotics"

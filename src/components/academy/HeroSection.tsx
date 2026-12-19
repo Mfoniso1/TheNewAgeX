@@ -36,8 +36,8 @@ const kidsRotatingSkills = [
 const uniRotatingSkills = [
   { text: 'Web Apps.', color: 'text-blue-600' },
   { text: 'Mobile Apps.', color: 'text-teal-600' },
-  { text: 'Portfolios.', color: 'text-amber-600' },
-  { text: 'Tech Careers.', color: 'text-indigo-600' },
+  { text: 'Video Animations.', color: 'text-violet-600' },
+  { text: 'Tech Careers.', color: 'text-amber-600' },
 ];
 
 const kidsSamples = {
@@ -244,8 +244,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <p className="text-[15px] sm:text-lg text-slate-600 leading-relaxed max-w-xl">
               {isUni ? (
                 <>
-                  Hands-on <strong className="text-nax-navy">Web Development</strong> &amp;{' '}
-                  <strong className="text-nax-navy">Mobile App Development</strong> for 18+ &amp;
+                  Hands-on <strong className="text-nax-navy">Web Development</strong>,{' '}
+                  <strong className="text-nax-navy">Mobile App Development</strong> &amp;{' '}
+                  <strong className="text-nax-navy">Video Animation</strong> for 18+ &amp;
                   university students — commence first Friday/Saturday, then{' '}
                   <strong>book mentors flexibly</strong> on your custom learning platform around
                   lectures &amp; exams.
@@ -269,7 +270,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 className="nax-btn-primary text-[15px] sm:text-base py-3.5 px-7"
               >
                 <span>
-                  {isUni ? 'See 18+ Plans · ₦40k/mo (₦35k/mo 1 Yr)' : 'Choose a Plan · ₦30k/mo'}
+                  {isUni ? 'See 18+ Plans · From ₦30k/mo' : 'Choose a Plan · ₦30k/mo'}
                 </span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>

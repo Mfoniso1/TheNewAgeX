@@ -124,28 +124,34 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
         {isUni ? (
           /* ===================== UNIVERSITY & 18+ TRACKS ===================== */
           <div className="space-y-6">
-            {/* Track Switcher: Web Dev | Mobile App Dev | Web + Mobile Bundle */}
-            <div className="grid grid-cols-3 gap-1.5 max-w-2xl bg-white p-1.5 rounded-2xl shadow-[0_6px_24px_rgba(11,31,58,0.06)] ring-1 ring-slate-900/5">
-              {(['web-dev', 'mobile-dev', 'web-mobile-bundle'] as UniTrackId[]).map((trackId) => {
+            {/* Track Switcher: Web Dev | Mobile Dev | Video Animation | Web + Mobile ★ */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 max-w-3xl bg-white p-1.5 rounded-2xl shadow-[0_6px_24px_rgba(11,31,58,0.06)] ring-1 ring-slate-900/5">
+              {(
+                ['web-dev', 'mobile-dev', 'video-animation', 'web-mobile-bundle'] as UniTrackId[]
+              ).map((trackId) => {
                 const active = selectedUniTrack === trackId;
                 const Icon =
                   trackId === 'web-dev'
                     ? Globe
                     : trackId === 'mobile-dev'
                     ? Smartphone
+                    : trackId === 'video-animation'
+                    ? Clapperboard
                     : Star;
                 const label =
                   trackId === 'web-dev'
                     ? 'Web Dev'
                     : trackId === 'mobile-dev'
                     ? 'Mobile Dev'
+                    : trackId === 'video-animation'
+                    ? 'Video Animation'
                     : 'Web + Mobile ★';
                 return (
                   <button
                     key={trackId}
                     type="button"
                     onClick={() => onSelectUniTrack(trackId)}
-                    className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-xl px-2 sm:px-3 py-3 text-[11px] sm:text-sm font-extrabold transition-colors cursor-pointer ${
+                    className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-3 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer ${
                       active ? 'text-white' : 'text-slate-700 hover:text-nax-navy'
                     }`}
                   >
@@ -154,7 +160,11 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                         layoutId="uniTrackPill"
                         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                         className={`absolute inset-0 rounded-xl shadow-sm -z-10 ${
-                          trackId === 'web-mobile-bundle' ? 'bg-nax-navy' : 'bg-blue-600'
+                          trackId === 'web-mobile-bundle'
+                            ? 'bg-nax-navy'
+                            : trackId === 'video-animation'
+                            ? 'bg-violet-600'
+                            : 'bg-blue-600'
                         }`}
                       />
                     )}
@@ -183,6 +193,8 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                           <Globe className="w-5 h-5" />
                         ) : selectedUniTrack === 'mobile-dev' ? (
                           <Smartphone className="w-5 h-5" />
+                        ) : selectedUniTrack === 'video-animation' ? (
+                          <Clapperboard className="w-5 h-5 text-violet-600" />
                         ) : (
                           <Star className="w-5 h-5 text-amber-500" />
                         )}
@@ -288,6 +300,16 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                                 1-Year Plan (₦720k · Save ₦240k)
                               </p>
                             </>
+                          ) : selectedUniTrack === 'video-animation' ? (
+                            <>
+                              <span className="font-mono tabular-price text-lg font-extrabold text-nax-navy">
+                                ₦30,000
+                                <span className="text-xs font-sans font-normal text-slate-500">/mo</span>
+                              </span>
+                              <p className="text-[11px] font-bold text-emerald-700">
+                                ₦25,000/mo on 1-Year Plan (₦300k)
+                              </p>
+                            </>
                           ) : (
                             <>
                               <span className="font-mono tabular-price text-lg font-extrabold text-nax-navy">
@@ -309,6 +331,8 @@ export const ExploreTracksSection: React.FC<ExploreTracksSectionProps> = ({
                         <span>
                           {selectedUniTrack === 'web-mobile-bundle'
                             ? 'See 1-Year Dual Bundle (₦60k/mo)'
+                            : selectedUniTrack === 'video-animation'
+                            ? 'See Video Animation Plans (₦30k/mo)'
                             : `Choose Plan for ${selectedUniTrack === 'web-dev' ? 'Web Dev' : 'Mobile Dev'}`}
                         </span>
                         <ArrowRight className="w-4 h-4" />

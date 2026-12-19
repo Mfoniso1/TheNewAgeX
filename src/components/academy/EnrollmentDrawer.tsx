@@ -24,6 +24,7 @@ import {
   PRICING_PLANS,
   PricingPlan,
   PromoCodeRule,
+  UNI_ANIMATION_PRICING_PLANS,
   UNI_BUNDLE_PRICING_PLANS,
   UNI_PRICING_PLANS,
   UNI_TRACKS,
@@ -73,13 +74,18 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
 }) => {
   const isUni = audience === 'uni';
   const isUniBundle = isUni && selectedUniTrack === 'web-mobile-bundle';
+  const isUniAnim = isUni && selectedUniTrack === 'video-animation';
   const activePlans = isUniBundle
     ? UNI_BUNDLE_PRICING_PLANS
+    : isUniAnim
+    ? UNI_ANIMATION_PRICING_PLANS
     : isUni
     ? UNI_PRICING_PLANS
     : PRICING_PLANS;
   const activeBaseRate = isUniBundle
     ? ACADEMY_CONFIG.uniBundleBaseMonthlyRate
+    : isUniAnim
+    ? ACADEMY_CONFIG.uniAnimationBaseMonthlyRate
     : isUni
     ? ACADEMY_CONFIG.uniBaseMonthlyRate
     : ACADEMY_CONFIG.baseMonthlyRate;
@@ -550,6 +556,7 @@ export const EnrollmentDrawer: React.FC<EnrollmentDrawerProps> = ({
                         >
                           <option value="web-dev">Full-Stack Web Development (₦40k/mo · ₦35k/mo 1 Yr)</option>
                           <option value="mobile-dev">Mobile App Development (₦40k/mo · ₦35k/mo 1 Yr)</option>
+                          <option value="video-animation">Video Animation &amp; Motion (₦30k/mo · ₦25k/mo 1 Yr)</option>
                           <option value="web-mobile-bundle">Web + Mobile App 1-Year Bundle (₦60k/mo = ₦720k)</option>
                         </select>
                       </div>

@@ -8,6 +8,7 @@ import {
   PricingPlan,
   PromoCodeRule,
   TrackId,
+  UNI_ANIMATION_PRICING_PLANS,
   UNI_BUNDLE_PRICING_PLANS,
   UNI_PRICING_PLANS,
   UniTrackId,
@@ -39,17 +40,21 @@ export const Home = () => {
   // Interactive Pricing & Promo state
   const [kidsPlan, setKidsPlan] = useState<PricingPlan>(PRICING_PLANS[0]);
   const [uniPlan, setUniPlan] = useState<PricingPlan>(UNI_PRICING_PLANS[0]);
+  const [uniAnimPlan, setUniAnimPlan] = useState<PricingPlan>(UNI_ANIMATION_PRICING_PLANS[0]);
   const [appliedPromo, setAppliedPromo] = useState<PromoCodeRule | null>(null);
 
   const selectedPlan =
     audience === 'uni'
       ? selectedUniTrack === 'web-mobile-bundle'
         ? UNI_BUNDLE_PRICING_PLANS[0]
+        : selectedUniTrack === 'video-animation'
+        ? uniAnimPlan
         : uniPlan
       : kidsPlan;
   const setSelectedPlan = (plan: PricingPlan) => {
     if (audience === 'uni') {
-      if (selectedUniTrack !== 'web-mobile-bundle') setUniPlan(plan);
+      if (selectedUniTrack === 'video-animation') setUniAnimPlan(plan);
+      else if (selectedUniTrack !== 'web-mobile-bundle') setUniPlan(plan);
     } else {
       setKidsPlan(plan);
     }
@@ -115,6 +120,8 @@ export const Home = () => {
         const track: UniTrackId =
           action.target === 'web-mobile-bundle'
             ? 'web-mobile-bundle'
+            : action.target === 'video-animation'
+            ? 'video-animation'
             : action.target === 'mobile-dev'
             ? 'mobile-dev'
             : 'web-dev';
@@ -124,6 +131,8 @@ export const Home = () => {
         return `Switched to 18+ ${
           track === 'web-mobile-bundle'
             ? 'Web + Mobile 1-Yr Bundle'
+            : track === 'video-animation'
+            ? 'Video Animation (₦30k/mo)'
             : track === 'mobile-dev'
             ? 'Mobile App Dev'
             : 'Web Development'
@@ -136,10 +145,20 @@ export const Home = () => {
           scrollToSection('#pricing');
           return 'Selected Web + Mobile 1-Yr Bundle (₦60k/mo)';
         }
+        const foundUniAnim = UNI_ANIMATION_PRICING_PLANS.find((p) => p.id === action.target);
+        if (foundUniAnim) {
+          setAudience('uni');
+          setSelectedUniTrack('video-animation');
+          setUniAnimPlan(foundUniAnim);
+          scrollToSection('#pricing');
+          return `Selected 18+ Video Animation ${foundUniAnim.label}`;
+        }
         const foundUni = UNI_PRICING_PLANS.find((p) => p.id === action.target);
         if (foundUni) {
           setAudience('uni');
-          if (selectedUniTrack === 'web-mobile-bundle') setSelectedUniTrack('web-dev');
+          if (selectedUniTrack === 'web-mobile-bundle' || selectedUniTrack === 'video-animation') {
+            setSelectedUniTrack('web-dev');
+          }
           setUniPlan(foundUni);
           scrollToSection('#pricing');
           return `Selected 18+ ${foundUni.label} Plan`;
